@@ -10,19 +10,13 @@ local L = ns.L
 -- went round INSIDE the map, while the other addons' buttons sat on the enlarged border. The radius
 -- was a fixed 80, inside a 198 map; the common minimap-button library uses half the minimap's width
 -- plus 5, read at every placement. Same numbers here, and the button follows when the size changes.
-local RIM = 5
 
-local function Radius()
-    return Minimap:GetWidth() / 2 + RIM
-end
 local button
 
 local function UpdatePosition()
     if not button then return end
     local angle = math.rad(ns.db.minimap.angle or 200)
-    local radius = Radius()
-    button:SetPoint("CENTER", Minimap, "CENTER",
-        math.cos(angle) * radius, math.sin(angle) * radius)
+    ns.Style.MinimapPoint(button, angle)   -- round or square: Style.lua (26/11)
 end
 
 local function OnDragUpdate()
@@ -118,7 +112,7 @@ function ns.CreateMinimapButton()
     end)
     button:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
-    Minimap:HookScript("OnSizeChanged", UpdatePosition)
+    ns.Style.MinimapFollow(UpdatePosition)
     UpdatePosition()
     return button
 end

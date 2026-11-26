@@ -1,3 +1,3 @@
-# Rocket Mount 0.38.1
+# Rocket Mount 0.38.2
 
-- New icon: the rocket flying over the addon's own symbol, in the Rocket family's new colours. The minimap button and the seal of every window show the symbol alone.
+- The minimap button now follows the map's shape: on a square minimap it sits on the square edge, like the other minimap buttons, instead of staying on the round path.
