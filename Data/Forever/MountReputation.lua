@@ -7,6 +7,7 @@ ns.MountReputation = {
     [6] = { factionId = 72, factionName = "Stormwind", levelName = "Exalted", races = { "Human" } }, -- Brown Horse
     [9] = { factionId = 72, factionName = "Stormwind", levelName = "Exalted", races = { "Human" } }, -- Black Stallion
     [11] = { factionId = 72, factionName = "Stormwind", levelName = "Exalted", races = { "Human" } }, -- Pinto Horse
+    [12] = { factionId = 76, factionName = "Orgrimmar", levelName = "Exalted", races = { "Orc" } }, -- Black Wolf
     [14] = { factionId = 76, factionName = "Orgrimmar", levelName = "Exalted", races = { "Orc" } }, -- Large Timber Wolf
     [18] = { factionId = 72, factionName = "Stormwind", levelName = "Exalted", races = { "Human" } }, -- Chestnut Mare
     [19] = { factionId = 76, factionName = "Orgrimmar", levelName = "Exalted", races = { "Orc" } }, -- Dire Wolf

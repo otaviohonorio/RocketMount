@@ -8,7 +8,7 @@ ns.MountPlaces = {
         [384] = { name = "Katie Hunter", where = { [1429] = { 84.1, 65.4 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
         [1261] = { name = "Veron Amberstill", where = { [1426] = { 63.5, 50.6 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
         [1460] = { name = "Unger Statforth", where = { [1437] = { 8.6, 54.3 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
-        [3362] = { name = "Ogunaro Wolfrunner", where = { [1454] = { 69.4, 12.2 } }, side = "Horde" }, -- WT (NOT seen in the game yet)
+        [3362] = { name = "Ogunaro Wolfrunner", where = { [1454] = { 69.4, 12.2 } }, side = "Horde" }, -- WT; Black Wolf (12): wowhead.com/forever/item=1041 'purchased in Orgrimmar', Forever Mounts guide (NOT seen in the game yet)
         [3685] = { name = "Harb Clawhoof", where = { [1412] = { 47.5, 58.6 } }, side = "Horde" }, -- WT (SC 46.6,62.0) (NOT seen in the game yet)
         [4730] = { name = "Lelanai", where = { [1457] = { 38.1, 15.5 } }, side = "Alliance" }, -- WT 37.6,15.3 / SC 38.6,15.6 (middle) (NOT seen in the game yet)
         [4731] = { name = "Zachariah Post", where = { [1420] = { 59.9, 52.6 } }, side = "Horde" }, -- WT (Green/Purple Skeletal Warhorse: WT and SC; CC says not confirmed) (NOT seen in the game yet)
@@ -17,16 +17,25 @@ ns.MountPlaces = {
         [7955] = { name = "Milli Featherwhistle", where = { [1426] = { 49.1, 48 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
         [10618] = { name = "Rivern Frostwind", where = { [1452] = { 50, 10 } }, side = "Alliance" }, -- WK (version not marked) (NOT seen in the game yet)
         [11701] = { name = "Mor'vek", where = { [1449] = { 71.6, 73.6 } }, side = "Horde" }, -- WK (version not marked) (NOT seen in the game yet)
-        [12783] = { name = "Lieutenant Karter", where = { [1453] = { 76.1, 65.4 } }, side = "Alliance" }, -- WK (version not marked), CC (NOT seen in the game yet)
-        [12796] = { name = "Raider Bork", where = { [1454] = { 41.9, 73 } }, side = "Horde" }, -- Classic (wow.gg), CC (NOT seen in the game yet)
+        [12783] = { name = "Lieutenant Karter", where = { [1453] = { 76, 66.2 } }, side = "Alliance" }, -- WT pvp-vendors (Champion's Hall); another guide puts him in Elwynn 31.8,36.3 (NOT seen in the game yet)
+        [12796] = { name = "Raider Bork", where = { [1454] = { 37.8, 64.4 } }, side = "Horde" }, -- WT pvp-vendors (Hall of Legends); 1mw.io saw the 100g mounts in the game on 16/11 (NOT seen in the game yet)
         [13217] = { name = "Thanthaldis Snowgleam", where = {  }, side = "Alliance" }, -- SC, WK (no coordinates found) (NOT seen in the game yet)
         [13219] = { name = "Jekyll Flandring", where = {  }, side = "Horde" }, -- SC, WK (no coordinates found) (NOT seen in the game yet)
+        [256400] = { name = "Okamache", where = { [1413] = { 49.6, 28.8 } }, side = "Horde" }, -- WK Okamache, conquestcapped, polestar, hardcorehelper (NOT seen in the game yet)
+        [256736] = { name = "Huey Sunnydale", where = { [1433] = { 8.5, 72 } }, side = "Alliance" }, -- wowforever.be, teamoverpowered, hardcorehelper (8.5-8.6, 71.8-72.1) (NOT seen in the game yet)
         [265756] = { name = "Genn Fairweather", where = { [2521] = { 53.8, 81.2 } } }, -- WK Genn_Fairweather (neutral), WT (NOT seen in the game yet)
+    },
+    quest = {
+        [7631] = { name = "Dreadsteed of Xoroth", where = { [1428] = { 12.6, 31.6 } } }, -- CC; wowhead forever quest=7631
+        [7647] = { name = "Judgment and Redemption", where = {  }, side = "Alliance" }, -- CC; wowhead forever (starts with Lord Grayson Shadowbreaker, Stormwind; no coordinates)
+        [94971] = { name = "A Paladin's Steed", where = { [1420] = { 22.1, 44.7 } }, side = "Horde" }, -- WK; CC (Danitha Morr, Bandarion Keep)
+        [97185] = { name = "Justice and Retribution", where = {  }, side = "Horde" }, -- CC (Zayus, Orgrimmar); one realm report says the quest was missing
     },
     mount = {
         [6] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Brown Horse
         [9] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Black Stallion
         [11] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Pinto Horse
+        [12] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Black Wolf
         [14] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Large Timber Wolf
         [18] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Chestnut Mare
         [19] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Dire Wolf
@@ -59,6 +68,8 @@ ns.MountPlaces = {
         [80] = { npc = { 12796 }, cost = { { npc = { 12796 }, gold = 1000000 } } }, -- Red Skeletal Warhorse
         [81] = { npc = { 12783 }, cost = { { npc = { 12783 }, gold = 1000000 } } }, -- Black War Tiger
         [82] = { npc = { 12796 }, cost = { { npc = { 12796 }, gold = 1000000 } } }, -- Black War Wolf
+        [83] = { quest = { 7631 } }, -- Summon Dreadsteed
+        [84] = { quest = { 7647 } }, -- Summon Charger
         [85] = { npc = { 4730 }, cost = { { npc = { 4730 }, gold = 2000000 } } }, -- Swift Mistsaber
         [87] = { npc = { 4730 }, cost = { { npc = { 4730 }, gold = 2000000 } } }, -- Swift Frostsaber
         [88] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 2000000 } } }, -- Swift Yellow Mechanostrider
@@ -84,6 +95,7 @@ ns.MountPlaces = {
         [108] = { npc = { 13219 }, cost = { { npc = { 13219 }, gold = 2000000 } } }, -- Frostwolf Howler
         [109] = { npc = { 13217 }, cost = { { npc = { 13217 }, gold = 2000000 } } }, -- Stormpike Battle Charger
         [311] = { npc = { 11701 }, cost = { { npc = { 11701 }, gold = 2000000 } } }, -- Venomhide Ravasaur
+        [2923] = { quest = { 94971 } }, -- Summon Warhorse
         [2952] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 2000000 } } }, -- Swift Empyrean Galestrider
         [2954] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 2000000 } } }, -- Swift Stormy Galestrider
         [2955] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 200000 } } }, -- Empyrean Galestrider
@@ -92,7 +104,9 @@ ns.MountPlaces = {
         [2996] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 2000000 } } }, -- Ochre Skeletal Warhorse
         [2997] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 200000 } } }, -- Umber Galestrider
         [2998] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 2000000 } } }, -- Swift Umber Galestrider
+        [3001] = { quest = { 97185 } }, -- Summon Forsaken Charger
         [3037] = { npc = { 3685 }, cost = { { npc = { 3685 }, gold = 200000 } } }, -- White Kodo
         [3038] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 200000 } } }, -- Black Skeletal Horse
+        [3067] = { npc = { 256736, 256400 }, cost = { { npc = { 256736, 256400 }, currency = { [3402] = 6000 } } } }, -- Pack Kodo
     },
 }
