@@ -74,6 +74,10 @@ function ns.WowheadURL(entry)
     local id = type(entry) == "table" and entry.spellID
     if type(id) ~= "number" then return nil end
     local loc = GetLocale and WOWHEAD_LOCALE[GetLocale()] or ""
+    -- On the Forever, Wowhead's Forever pages: the game first, then the language (wowhead.com/forever/pt/...).
+    if ns.FOREVER then
+        return ("https://www.wowhead.com/forever/%sspell=%d"):format(loc or "", id)
+    end
     return ("https://www.wowhead.com/%sspell=%d"):format(loc or "", id)
 end
 

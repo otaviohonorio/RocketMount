@@ -1,0 +1,75 @@
+## Interface: 16001
+## Title: |cffff6a00Rocket|r Mount
+## Notes: The mounts you are missing, easiest first.
+## Notes-ptBR: As montarias que faltam, da mais fácil para a mais difícil.
+## Author: Otto Rocket (Otávio Honório)
+## Version: 0.38.2
+## X-Curse-Project-ID: 1717377
+#@debug@
+## SavedVariables: RocketMountDB, RocketMountLogDB
+#@end-debug@
+#@non-debug@
+# ## SavedVariables: RocketMountDB
+#@end-non-debug@
+## Category: Rocket Addons
+## IconTexture: Interface\AddOns\RocketMount\Textures\Logo.png
+## AddonCompartmentFunc: RocketMount_OnCompartmentClick
+
+Locales\enUS.lua
+Locales\ptBR.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Data\Forever\MobDrops.lua
+Data\Forever\MountItems.lua
+Data\Forever\AchievementMounts.lua
+Data\Forever\MountReputation.lua
+Data\Forever\RareLockout.lua
+Data\Forever\MountTips.lua
+Data\Forever\MountPlaces.lua
+Data\Forever\MountBosses.lua
+Data\Forever\MountStats.lua
+Data\Forever\MountExpansion.lua
+Data\Forever\MountChances.lua
+Data\Forever\MountGone.lua
+Data\Forever\MountSource.lua
+Data\Forever\RareTimers.lua
+Data\Forever\MountEvents.lua
+Core.lua
+Donate.lua
+Style.lua
+#@debug@
+Log.lua
+DevShots.lua
+#@end-debug@
+Skin.lua
+Expansion.lua
+Tooltip.lua
+Achievements.lua
+Roster.lua
+Tips.lua
+Sources.lua
+Score.lua
+Collection.lua
+Journey.lua
+Window.lua
+Sighting.lua
+Events.lua
+Attempts.lua
+Lockouts.lua
+AttemptsTab.lua
+Toast.lua
+MapPins.lua
+MinimapPins.lua
+MapButton.lua
+MapPins.xml
+Minimap.lua
+Options.lua
+OptionsTab.lua
+Commands.lua
+OptionsEntry.lua

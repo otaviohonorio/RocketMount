@@ -1510,8 +1510,18 @@ function ns.BuildList(onlyID)
                 -- THE REPUTATION (25/09): the vendor's condition and what renown gives, from
                 -- `Data/MountReputation.lua`. The Gilded Prowler asks for Exalted with The
                 -- Ascended, and the item's own data does not say so.
-                if type(ns.MountReputation) == "table" and type(ns.MountReputation[mountID]) == "table" then
-                    local r = ns.MountReputation[mountID]
+                -- (!) THE FOREVER'S RACIAL MOUNTS (30/11/2026): another race's mount asks Exalted with that race's
+                -- city; the player's OWN race buys it with no standing at all. `races` lists the races (the
+                -- client's file names, UnitRace's second answer) for whom the standing is not asked.
+                local repDaqui = type(ns.MountReputation) == "table" and ns.MountReputation[mountID]
+                if type(repDaqui) == "table" and type(repDaqui.races) == "table" then
+                    local minha = UnitRace and select(2, UnitRace("player"))
+                    for _, raca in ipairs(repDaqui.races) do
+                        if raca == minha then repDaqui = nil break end
+                    end
+                end
+                if type(repDaqui) == "table" then
+                    local r = repDaqui
                     e.rep = ReputationProgress(r)
                     e.isRenown = r.renown and true or false
                 end

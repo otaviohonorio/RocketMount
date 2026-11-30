@@ -83,6 +83,10 @@ ns.Log = setmetatable({ enabled = false }, {
 -- the name on screen, the same in every Rocket addon (the minimap tooltip, 13/10)
 ns.TITLE = "|cffff6a00Rocket|r Mount"
 
+-- (!) THE FOREVER (30/11/2026): the same code runs on WoW Forever (RocketMount_Camelot.toc, Data/Forever/). The few
+-- places that differ ask this, never the build number (the client says which game it is).
+ns.FOREVER = WOW_PROJECT_ID ~= nil and WOW_PROJECT_ID == rawget(_G, "WOW_PROJECT_CAMELOT")
+
 function ns.Print(...)
     print(ns.TITLE .. ":", ...)
 end
