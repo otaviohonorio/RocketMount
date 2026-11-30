@@ -1668,6 +1668,48 @@ function ns.BuildList(onlyID)
                     end
                     e.tooltipGate = ns.Tooltip.Gate(e.itemID, aside)
                 end
+                -- (!) THE LEVEL AND THE RIDING (30/11/2026, the Forever). The user, level 35: *"ele diz que tem
+                -- várias montarias que poderia cobrar que só falta gold, mas na real falta level também"* and
+                -- *"nem treinar para poder montar eu posso ainda"*. The item's red line did not reach the list,
+                -- so it comes from OUR table (`Data/Forever/MountLevel.lua`, the game's ItemSparse): the level
+                -- and the riding spell the item asks, told with the game's own sentences. Another race's riding
+                -- waits behind its reputation (it is bought once Exalted), so it is not a second door then.
+                local lv = type(ns.MountLevel) == "table" and ns.MountLevel[mountID]
+                if type(lv) == "table" then
+                    local falta = {}
+                    local nivel = UnitLevel and UnitLevel("player")
+                    if type(lv.level) == "number" and type(nivel) == "number" and nivel < lv.level
+                        and type(ITEM_MIN_LEVEL) == "string" then
+                        falta[#falta + 1] = ITEM_MIN_LEVEL:format(lv.level)
+                    end
+                    local repPendente = e.rep and type(e.rep.pct) == "number" and e.rep.pct < 1
+                    if type(lv.riding) == "number" and not repPendente and type(ITEM_REQ_SKILL) == "string" then
+                        local sabe
+                        if C_SpellBook and C_SpellBook.IsSpellKnown then
+                            local ok, r = pcall(C_SpellBook.IsSpellKnown, lv.riding)
+                            if ok and type(r) == "boolean" then sabe = r end   -- (not `ok and r or nil`: false -> nil)
+                        end
+                        if sabe == nil and IsPlayerSpell then sabe = IsPlayerSpell(lv.riding) end
+                        local nome = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(lv.riding)
+                        if sabe == false and type(nome) == "string" then
+                            falta[#falta + 1] = ITEM_REQ_SKILL:format(nome)
+                        end
+                    end
+                    if #falta > 0 then
+                        local g = e.tooltipGate
+                        if not g then
+                            g = { kind = "tooltip", pct = 0, fromTooltip = true, faltando = {} }
+                            e.tooltipGate = g
+                        end
+                        g.faltando = g.faltando or {}
+                        for _, t in ipairs(falta) do
+                            local ja = false
+                            for _, x in ipairs(g.faltando) do if x == t then ja = true end end
+                            if not ja then g.faltando[#g.faltando + 1] = t end
+                        end
+                        g.label = table.concat(g.faltando, "  ·  ")
+                    end
+                end
                 -- What a vendor told THIS character, when it stood in front of one.
                 e.vendorCheck = ns.VendorVerdict(mountID)
                 -- (!) THE VENDOR'S "NO" IS NOT A SECOND REQUIREMENT WHEN WE KNOW WHY (06/10).

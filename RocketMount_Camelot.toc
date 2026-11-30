@@ -27,6 +27,7 @@ Locales\zhCN.lua
 Locales\zhTW.lua
 Data\Forever\MobDrops.lua
 Data\Forever\MountItems.lua
+Data\Forever\MountLevel.lua
 Data\Forever\AchievementMounts.lua
 Data\Forever\MountReputation.lua
 Data\Forever\RareLockout.lua
