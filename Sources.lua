@@ -1683,16 +1683,21 @@ function ns.BuildList(onlyID)
                         falta[#falta + 1] = ITEM_MIN_LEVEL:format(lv.level)
                     end
                     local repPendente = e.rep and type(e.rep.pct) == "number" and e.rep.pct < 1
-                    if type(lv.riding) == "number" and not repPendente and type(ITEM_REQ_SKILL) == "string" then
+                    local function Sabe(spell)
                         local sabe
                         if C_SpellBook and C_SpellBook.IsSpellKnown then
-                            local ok, r = pcall(C_SpellBook.IsSpellKnown, lv.riding)
+                            local ok, r = pcall(C_SpellBook.IsSpellKnown, spell)
                             if ok and type(r) == "boolean" then sabe = r end   -- (not `ok and r or nil`: false -> nil)
                         end
-                        if sabe == nil and IsPlayerSpell then sabe = IsPlayerSpell(lv.riding) end
-                        local nome = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(lv.riding)
-                        if sabe == false and type(nome) == "string" then
-                            falta[#falta + 1] = ITEM_REQ_SKILL:format(nome)
+                        if sabe == nil and IsPlayerSpell then sabe = IsPlayerSpell(spell) end
+                        return sabe
+                    end
+                    -- The training of the level first (Apprentice Riding at 40, Journeyman at 60: the guides; the
+                    -- item does not say it), then the race's riding, which the player's own race learns with it.
+                    for _, spell in ipairs({ lv.train or false, (not repPendente) and lv.riding or false }) do
+                        if type(spell) == "number" and type(ITEM_REQ_SKILL) == "string" and Sabe(spell) == false then
+                            local nome = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell)
+                            if type(nome) == "string" then falta[#falta + 1] = ITEM_REQ_SKILL:format(nome) end
                         end
                     end
                     if #falta > 0 then
