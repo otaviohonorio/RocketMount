@@ -5,25 +5,25 @@ local ADDON, ns = ...
 
 ns.MountPlaces = {
     npc = {
-        [384] = { name = "Katie Hunter", where = { [1429] = { 84.1, 65.4 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
-        [1261] = { name = "Veron Amberstill", where = { [1426] = { 63.5, 50.6 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
-        [1460] = { name = "Unger Statforth", where = { [1437] = { 8.6, 54.3 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
+        [384] = { name = "Katie Hunter", where = { [1429] = { 84, 65.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (Swift Palomino 91: WT only) (NOT seen in the game yet)
+        [1261] = { name = "Veron Amberstill", where = { [1426] = { 63.5, 50.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [1460] = { name = "Unger Statforth", where = { [1437] = { 8.5, 54.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [3362] = { name = "Ogunaro Wolfrunner", where = { [1454] = { 69.4, 12.2 } }, side = "Horde" }, -- WT; Black Wolf (12): wowhead.com/forever/item=1041 'purchased in Orgrimmar', Forever Mounts guide (NOT seen in the game yet)
-        [3685] = { name = "Harb Clawhoof", where = { [1412] = { 47.5, 58.6 } }, side = "Horde" }, -- WT (SC 46.6,62.0) (NOT seen in the game yet)
-        [4730] = { name = "Lelanai", where = { [1457] = { 38.1, 15.5 } }, side = "Alliance" }, -- WT 37.6,15.3 / SC 38.6,15.6 (middle) (NOT seen in the game yet)
-        [4731] = { name = "Zachariah Post", where = { [1420] = { 59.9, 52.6 } }, side = "Horde" }, -- WT (Green/Purple Skeletal Warhorse: WT and SC; CC says not confirmed) (NOT seen in the game yet)
-        [4885] = { name = "Gregor MacVince", where = { [1445] = { 65.2, 51.6 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
-        [7952] = { name = "Zjolnir", where = { [1411] = { 55.2, 75.7 } }, side = "Horde" }, -- WT (NOT seen in the game yet)
-        [7955] = { name = "Milli Featherwhistle", where = { [1426] = { 49.1, 48 } }, side = "Alliance" }, -- WT (NOT seen in the game yet)
-        [10618] = { name = "Rivern Frostwind", where = { [1452] = { 50, 10 } }, side = "Alliance" }, -- WK (version not marked) (NOT seen in the game yet)
-        [11701] = { name = "Mor'vek", where = { [1449] = { 71.6, 73.6 } }, side = "Horde" }, -- WK (version not marked) (NOT seen in the game yet)
+        [3685] = { name = "Harb Clawhoof", where = { [1412] = { 47.5, 58.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (5 spots seen: 46.6,62 and 47.4-47.6,58.4-58.6) (NOT seen in the game yet)
+        [4730] = { name = "Lelanai", where = { [1457] = { 38.4, 15.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [4731] = { name = "Zachariah Post", where = { [1420] = { 59.9, 52.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (18g/180g seen: the faction discount) (NOT seen in the game yet)
+        [4885] = { name = "Gregor MacVince", where = { [1445] = { 65.2, 51.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [7952] = { name = "Zjolnir", where = { [1411] = { 55.2, 75.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [7955] = { name = "Milli Featherwhistle", where = { [1426] = { 49.2, 48 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [10618] = { name = "Rivern Frostwind", where = { [1452] = { 49.8, 9.8 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [11701] = { name = "Mor'vek", where = { [1449] = { 71.5, 73.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (the page lists no mount for sale) (NOT seen in the game yet)
         [12783] = { name = "Lieutenant Karter", where = { [1453] = { 76, 66.2 } }, side = "Alliance" }, -- WT pvp-vendors (Champion's Hall); another guide puts him in Elwynn 31.8,36.3 (NOT seen in the game yet)
         [12796] = { name = "Raider Bork", where = { [1454] = { 37.8, 64.4 } }, side = "Horde" }, -- WT pvp-vendors (Hall of Legends); 1mw.io saw the 100g mounts in the game on 16/11 (NOT seen in the game yet)
-        [13217] = { name = "Thanthaldis Snowgleam", where = {  }, side = "Alliance" }, -- SC, WK (no coordinates found) (NOT seen in the game yet)
-        [13219] = { name = "Jekyll Flandring", where = {  }, side = "Horde" }, -- SC, WK (no coordinates found) (NOT seen in the game yet)
+        [13217] = { name = "Thanthaldis Snowgleam", where = { [1416] = { 39.5, 81.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
+        [13219] = { name = "Jekyll Flandring", where = { [1416] = { 62.8, 59.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [256400] = { name = "Okamache", where = { [1413] = { 49.6, 28.8 } }, side = "Horde" }, -- WK Okamache, conquestcapped, polestar, hardcorehelper (NOT seen in the game yet)
         [256736] = { name = "Huey Sunnydale", where = { [1433] = { 8.5, 72 } }, side = "Alliance" }, -- wowforever.be, teamoverpowered, hardcorehelper (8.5-8.6, 71.8-72.1) (NOT seen in the game yet)
-        [265756] = { name = "Genn Fairweather", where = { [2521] = { 53.8, 81.2 } } }, -- WK Genn_Fairweather (neutral), WT (NOT seen in the game yet)
+        [265756] = { name = "Genn Fairweather", where = { [2521] = { 53.8, 81.2 } } }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (no Regal Galestrider in his list) (NOT seen in the game yet)
     },
     quest = {
         [7631] = { name = "Dreadsteed of Xoroth", where = { [1428] = { 12.6, 31.6 } } }, -- CC; wowhead forever quest=7631
@@ -33,7 +33,7 @@ ns.MountPlaces = {
     },
     mount = {
         [6] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Brown Horse
-        [9] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Black Stallion
+        [9] = { npc = { 1460 }, cost = { { npc = { 1460 }, gold = 200000 } } }, -- Black Stallion
         [11] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Pinto Horse
         [12] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Black Wolf
         [14] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Large Timber Wolf
@@ -51,7 +51,7 @@ ns.MountPlaces = {
         [38] = { npc = { 7952 }, cost = { { npc = { 7952 }, gold = 200000 } } }, -- Violet Raptor
         [39] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Red Mechanostrider
         [40] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Blue Mechanostrider
-        [55] = { npc = { 10618 }, cost = { { npc = { 10618 }, gold = 2000000 } } }, -- Winterspring Frostsaber
+        [55] = { npc = { 10618 }, cost = { { npc = { 10618 }, gold = 11250000 } } }, -- Winterspring Frostsaber
         [57] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Green Mechanostrider
         [58] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Unpainted Mechanostrider
         [65] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 200000 } } }, -- Red Skeletal Horse
@@ -75,9 +75,9 @@ ns.MountPlaces = {
         [88] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 2000000 } } }, -- Swift Yellow Mechanostrider
         [89] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 2000000 } } }, -- Swift White Mechanostrider
         [90] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 2000000 } } }, -- Swift Green Mechanostrider
-        [91] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 2000000 } } }, -- Swift Palomino
-        [92] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 2000000 } } }, -- Swift White Steed
-        [93] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 2000000 } } }, -- Swift Brown Steed
+        [91] = { npc = { 384 }, cost = { { npc = { 384 }, gold = 2000000 } } }, -- Swift Palomino
+        [92] = { npc = { 384, 4885 }, cost = { { npc = { 384, 4885 }, gold = 2000000 } } }, -- Swift White Steed
+        [93] = { npc = { 384, 4885 }, cost = { { npc = { 384, 4885 }, gold = 2000000 } } }, -- Swift Brown Steed
         [94] = { npc = { 1261 }, cost = { { npc = { 1261 }, gold = 2000000 } } }, -- Swift Brown Ram
         [95] = { npc = { 1261 }, cost = { { npc = { 1261 }, gold = 2000000 } } }, -- Swift Gray Ram
         [96] = { npc = { 1261 }, cost = { { npc = { 1261 }, gold = 2000000 } } }, -- Swift White Ram
