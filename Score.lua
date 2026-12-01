@@ -894,8 +894,26 @@ function ns.PassesColumnFilters(e)
         if not ok then return false end
     end
     local x = ns.db and ns.db.expFilter
-    if x and next(x) and not x[e.expansion or -1] then return false end
+    -- no expansions in this game (the Forever): a filter saved before cannot hide everything
+    if x and next(x) and ns.Expansion and ns.Expansion.ANY and not x[e.expansion or -1] then return false end
     return true
+end
+
+---(01/12) The tags some mount of the list has, in TAG_ORDER: the filter menus offer only these. In the Forever there
+---is no Trading Post, renown, pet battle or shop mount, and a box that filters to nothing only confuses. A tag the
+---player has checked stays offered, so it can be unchecked.
+function ns.TagsInUse()
+    local usados = {}
+    local ok, lista = pcall(ns.GetRanked)
+    for _, e in ipairs(ok and type(lista) == "table" and lista or {}) do
+        for k in pairs(ns.Tags(e) or {}) do usados[k] = true end
+    end
+    local marcados = ns.db and ns.db.tagFilter or {}
+    local out = {}
+    for _, k in ipairs(ns.TAG_ORDER) do
+        if usados[k] or marcados[k] then out[#out + 1] = k end
+    end
+    return out
 end
 
 ---The expansion's name in the game's language (`EXPANSION_NAME<n>`), our English as reserve.

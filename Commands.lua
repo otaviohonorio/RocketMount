@@ -30,7 +30,8 @@ commands["minimap"] = function()
     ns.Print(ns.db.minimap.hide and L["minimap button hidden."] or L["minimap button shown."])
 end
 
-commands["expansion"] = function(rest)
+-- (01/12) only where the game has expansions: the Forever has none (Expansion.ANY)
+if ns.Expansion and ns.Expansion.ANY then commands["expansion"] = function(rest)
     local arg = (ns.Fold and ns.Fold(rest or "") or (rest or ""):lower()):gsub("^%s+", ""):gsub("%s+$", "")
     if arg == "" then
         ns.db.expFilter = nil
@@ -52,7 +53,7 @@ commands["expansion"] = function(rest)
     end
     ns.Print(L["expansion not recognized. These exist:"])
     for _, r in ipairs(ns.Expansion.Menu()) do print("    " .. L[r.name]) end
-end
+end end
 
 commands["search"] = function(rest)
     ns.search = (rest or ""):gsub("^%s+", ""):gsub("%s+$", "")
@@ -361,7 +362,7 @@ commands["help"] = function()
     print("    |cffffff00/rmt gone|r             " .. L["shows or hides the ones that left the game"])
     print("    |cffffff00/rmt warn|r             " .. L["turns the mount sighting alert on or off"])
     print("    |cffffff00/rmt search <text>|r    " .. L["searches by name, boss, zone or vendor"])
-    print("    |cffffff00/rmt expansion [name]|r " .. L["filters by expansion"])
+    if commands["expansion"] then print("    |cffffff00/rmt expansion [name]|r " .. L["filters by expansion"]) end
     print("    |cffffff00/rmt who|r              " .. L["the characters recorded and how many reputations each one has"])
     print("    |cffffff00/rmt forget <name>|r    " .. L["takes a character that no longer exists out of the records"])
     print("    |cffffff00/rmt minimap|r          " .. L["shows or hides the minimap button"])

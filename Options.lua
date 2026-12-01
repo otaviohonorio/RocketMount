@@ -47,6 +47,12 @@ local function Build()
         get = function() return ns.db.mountToast ~= false end,
         set = function(v) ns.db.mountToast = v end })
 
+    -- (01/12) WHAT THIS GAME HAS. In the Forever no rare drops a mount (Data/Forever/MobDrops.lua is empty), no event
+    -- leads to one (MountEvents) and the doors come from the Adventure Guide it does not load: a switch that can never
+    -- do anything only confuses, so those sections are left out where their data is empty.
+    local RARES = type(ns.MobDrops) == "table" and next(ns.MobDrops) ~= nil
+    local DOORS = C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap and not ns.FOREVER
+    if RARES then
     Section(L["Rare alert"], 1)
     Add({ key = "Sightings", kind = "checkbox", name = L["Rare alert"], default = true,
         tip = L["A rare, elite or world boss that drops a mount you do not have: the alert shows who it is, the mount and the chance. Open world only, and quiet once you looted it."],
@@ -83,6 +89,7 @@ local function Build()
         tip = L["With TomTom installed, the alert also puts the rare's place in it, with its arrow. Without TomTom nothing changes; the pin in the chat is there either way."],
         get = function() return ns.db.tomtom ~= false end,
         set = function(v) ns.db.tomtom = v end })
+    end
 
     -- Column 2: the world map ------------------------------------------------------------------------------------
     -- Four switches about one subject are a section (wow-ui-design: a section is a subject, marked by a title).
@@ -101,16 +108,16 @@ local function Build()
         L["Every source of a mount you do not have, on the world map: the mount's icon, what kind of source it is, and the chance or how much is left when you hover it. A looted rare goes dim."])
     MapCheck("mapSources", "MapSources", L["Vendors and quests"],
         L["Besides the rares, every other place known for a mount you do not have: who sells it, who gives the quest, where the treasure is."], "MapPins")
-    MapCheck("mapInstances", "MapInstances", L["Instance entrances"],
-        L["Raid and dungeon entrances, with the mounts that drop inside. The marker steps aside so the game's own entrance icon stays visible."], "MapPins")
+    if DOORS then MapCheck("mapInstances", "MapInstances", L["Instance entrances"],
+        L["Raid and dungeon entrances, with the mounts that drop inside. The marker steps aside so the game's own entrance icon stays visible."], "MapPins") end
     MapCheck("mapLabels", "MapLabels", L["Source names"],
         L["Writes Rare, Vendor, Quest, Raid… under each marker. Unchecked, the small symbol on the marker still says it."], "MapPins")
     MapCheck("mapButton", "MapButton", L["Map button"],
         L["A round button with a horseshoe on the world map, in the column of the map's own buttons at the top right. Its menu hides every marker of Rocket Mount, for when you need the map clean, shows only the mounts you are missing, or the collected ones too, with a gold ring."], "MapPins")
     MapCheck("minimapPins", "MinimapPins", L["On the minimap"],
         L["Marks the places within the minimap's reach too, each with the symbol of what it is: a rare, a vendor, a treasure. Hover one for the same details as on the world map; click it to point the arrow there."], "MapPins")
-    MapCheck("mapRoutes", "MapRoutes", L["Rare routes"],
-        L["A rare that patrols gets one marker and a dashed line along where it was seen. The route is an estimate from players' sightings. Unchecked, only the marker is drawn."], "MapPins")
+    if RARES then MapCheck("mapRoutes", "MapRoutes", L["Rare routes"],
+        L["A rare that patrols gets one marker and a dashed line along where it was seen. The route is an estimate from players' sightings. Unchecked, only the marker is drawn."], "MapPins") end
     -- THE SIZE OF THE MARKERS (02/10): 80% to 150% of the game's quest pin, in steps of 10.
     do
         local P = ns.MapPins and ns.MapPins.PIN_SCALE or { MIN = 80, MAX = 150, STEP = 10, DEFAULT = 100 }
@@ -138,6 +145,7 @@ local function Build()
     -- Column 3: the alert before a mount's event (Events.lua) ---------------------------------------------------
     -- (22/10) the switch, how many minutes before, and one box per event -- the user: *"no addon tem que ter a lista
     -- desses eventos por que ele pode querer desativar algum"*. Every box on by default; the event's name is the game's.
+    if ns.Events and #ns.Events.List() > 0 then
     Section(L["Mount events"], 3)
     Add({ key = "EventAlerts", kind = "checkbox", name = L["Event alert"], default = true,
         tip = L["A few minutes before an event that leads to a mount you do not have starts: a line in the chat with where it is and a link that points the arrow there, and the alert on the screen if you choose it. Never in combat or inside a dungeon, raid, delve or other instance: it waits, and is dropped if the event starts in the meantime. Quiet once the event's reward of the week is taken."],
@@ -192,6 +200,7 @@ local function Build()
                 ns.db.eventOff[e.key] = (not v) or nil
             end })
     end
+    end
 
     -- (!) NO SUPPORT ROW HERE (28/09): the donation and the report links live at the bottom of the window
     -- (Donate.lua, `ns.DonateFooter`), and nowhere else.
@@ -203,6 +212,9 @@ function ns.OptionDefs()
     defs = defs or Build()
     return defs
 end
+
+---For the harness: the definitions are built again (what is offered depends on the data loaded).
+function ns.__resetOptionDefs() defs = nil end
 
 ---Kept for the loader in Core.lua: the definitions are made when the saved variables are ready.
 function ns.SetupOptions()

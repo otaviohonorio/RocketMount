@@ -38,6 +38,9 @@ do
 end
 
 Expansion.RANGES = RANGES
+-- (01/12) THE FOREVER HAS NO EXPANSIONS: its Data/Forever/MountExpansion.lua is empty, and every piece of the window
+-- that speaks of expansions (column, filter, sort, the Collection's blocks, `/rmt expansion`) asks this first.
+Expansion.ANY = #RANGES > 0
 
 local function ById(id)
     for i = 1, #RANGES do

@@ -1689,7 +1689,7 @@ function ns.BuildList(onlyID)
                             local ok, r = pcall(C_SpellBook.IsSpellKnown, spell)
                             if ok and type(r) == "boolean" then sabe = r end   -- (not `ok and r or nil`: false -> nil)
                         end
-                        if sabe == nil and IsPlayerSpell then sabe = IsPlayerSpell(spell) end
+                        -- (no reserve: `IsPlayerSpell` is in neither client; tools/globais.py, 01/12)
                         return sabe
                     end
                     -- The training of the level first (Apprentice Riding at 40, Journeyman at 60: the guides; the

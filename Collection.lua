@@ -137,7 +137,9 @@ function Collection.Model(busca)
             if m.collected then modelo.have = modelo.have + 1 end
             local e = porExp[m.expansion]
             if not e then
-                local nome = m.expansion == OTHER and L["Other mounts"]
+                -- (01/12) no expansions in this game (the Forever): one block, with the game's word
+                local nome = m.expansion == OTHER and not (ns.Expansion and ns.Expansion.ANY) and MOUNTS
+                    or m.expansion == OTHER and L["Other mounts"]
                     or ns.ExpansionLabel(m.expansion, m.expansionName)
                 e = { id = m.expansion, name = nome, have = 0, total = 0, groups = {}, por = {} }
                 porExp[m.expansion] = e

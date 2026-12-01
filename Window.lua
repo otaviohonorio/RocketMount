@@ -102,15 +102,19 @@ local COL_GAP = 10
 -- The name starts 14 after the icon; the icon ends at ICON_INSET + ROW_ICON of the plate, and the
 -- plate starts ROW_PAD to the left of the row's own frame.
 local NAME_X = ICON_INSET + ROW_ICON + 14 - ROW_PAD
-local NAME_W = 302 - NAME_X             -- the type column stays where it was (312)
+-- (01/12) THE FOREVER HAS NO EXPANSIONS (Expansion.ANY): no Expansion column, and its width goes to the name and the
+-- line under it, which carries what is missing (level, riding, price).
+local HAS_EXP = ns.Expansion and ns.Expansion.ANY
+local EXP_FULL = 124
+local NAME_W = 302 - NAME_X + (HAS_EXP and 0 or EXP_FULL + COL_GAP)   -- the type column at 312 (with expansions)
 local TAG_X, TAG_W = NAME_X + NAME_W + COL_GAP, 210   -- three tags
-local EXP_X, EXP_W = TAG_X + TAG_W + COL_GAP, 124
+local EXP_X, EXP_W = TAG_X + TAG_W + COL_GAP, HAS_EXP and EXP_FULL or 0
 local PCT_W, PCT_INSET = 56, 20   -- 64 x 8 until 03/11: the number and its bar inside the right bevel (15)
 local PCT_X = ROW_W - PCT_INSET - PCT_W
 -- The map pin of the row (02/10): its own column between the expansion and the number. The
 -- name gave 24 and the expansion 6 for it.
 local PIN_W = 22
-local PIN_X = EXP_X + EXP_W + COL_GAP
+local PIN_X = HAS_EXP and EXP_X + EXP_W + COL_GAP or EXP_X
 -- (21/10) THE ATTEMPTS COLUMN, beside the number it goes with (a drop's chance). The user: *"o
 -- numero de tentativas podia virar colunas para os que é possível contar mesmo lendo a API ou
 -- contando desde o addon instalado"*. 60: "Tentativas" is 50 in the header's font (frizqt, 10).
@@ -132,6 +136,8 @@ ns.Geometry = {
         { name = "att", x = ATT_X, w = ATT_W }, { name = "pct", x = PCT_X, w = PCT_W },
     },
 }
+-- no Expansion column (the Forever): out of the list, so the geometry checks the columns that are drawn
+if not HAS_EXP then table.remove(ns.Geometry.cols, 3) end
 
 local window, list, detail
 local selected           -- the entry on the card, matched by mountID across rebuilds
@@ -1379,6 +1385,7 @@ local function BuildRow(row)
     row.exp:SetPoint("LEFT", row.top, "LEFT", EXP_X, 0)
     row.exp:SetWidth(EXP_W)
     row.exp:SetWordWrap(false)
+    if not HAS_EXP then row.exp:Hide() end   -- width 0 would mean "as wide as the text" to the game
 
     row.headline = Text(row, "GameFontHighlight", "RIGHT")
     row.headline:SetPoint("RIGHT", row.top, "RIGHT", -PCT_INSET, 6)   -- G.headlineUp
@@ -2170,7 +2177,7 @@ local function TagMenu(owner)
             function() ns.db.sortBy = "tag"; ns.RefreshWindow() end)
         root:CreateDivider()
         root:CreateTitle(L["Show"])
-        for _, k in ipairs(ns.TAG_ORDER) do
+        for _, k in ipairs(ns.TagsInUse()) do
             root:CreateCheckbox(ns.TAG_NAME[k],
                 function() return ns.db.tagFilter and ns.db.tagFilter[k] end,
                 function()
@@ -2281,9 +2288,21 @@ local TIPS = {
 
 ---The lines of the tips, as `{ title, text }` in the player's language: for the tooltip and for
 ---the harness.
+-- (01/12) A tip about something this game does not have is left out: the Forever has no Trading Post and no rare that
+-- drops a mount.
+local function TipFits(t)
+    if t[1] == "Open the Trading Post every month" then
+        return not ns.FOREVER
+    end
+    if t[1] == "Loot the rares you kill" then return type(ns.MobDrops) == "table" and next(ns.MobDrops) ~= nil end
+    return true
+end
+
 function ns.FeedTips()
     local out = {}
-    for i, t in ipairs(TIPS) do out[i] = { L[t[1]], L[t[2]] } end
+    for _, t in ipairs(TIPS) do
+        if TipFits(t) then out[#out + 1] = { L[t[1]], L[t[2]] } end
+    end
     return out
 end
 
@@ -2530,7 +2549,7 @@ local function Build()
         if filtro.SetupMenu then
             filtro:SetupMenu(function(_, root)
                 root:CreateTitle(L["Type"])
-                for _, k in ipairs(ns.TAG_ORDER) do
+                for _, k in ipairs(ns.TagsInUse()) do
                     root:CreateCheckbox(ns.TAG_NAME[k],
                         function() return ns.db.tagFilter and ns.db.tagFilter[k] end,
                         function()
@@ -2539,9 +2558,12 @@ local function Build()
                             ns.RefreshWindow()
                         end)
                 end
-                root:CreateDivider()
-                local exp = root:CreateButton(L["Expansion"])
-                local faixas = ns.Expansion and ns.Expansion.RANGES or {}
+                local exp
+                if ns.Expansion.ANY then
+                    root:CreateDivider()
+                    exp = root:CreateButton(L["Expansion"])
+                end
+                local faixas = exp and ns.Expansion.RANGES or {}
                 for i = #faixas, 1, -1 do
                     local id = faixas[i].id
                     exp:CreateCheckbox(ns.ExpansionLabel(id, faixas[i].name),
@@ -2574,7 +2596,7 @@ local function Build()
     Header(host, "name", L["Mount"], NAME_X, NAME_W,
         function() ns.db.sortBy = "name"; ns.RefreshWindow() end)
     Header(host, "tag", L["Type"], TAG_X, TAG_W, TagMenu)
-    Header(host, "expansion", L["Expansion"], EXP_X, EXP_W, ExpMenu)
+    if ns.Expansion.ANY then Header(host, "expansion", L["Expansion"], EXP_X, EXP_W, ExpMenu) end
     Header(host, "attempts", L["Attempts"], ATT_X, ATT_W,
         function() ns.db.sortBy = "attempts"; ns.RefreshWindow() end, "RIGHT")
     local pctHeader = Header(host, "pct", "%", PCT_X, PCT_W,
