@@ -4,5 +4,5 @@ local ADDON, ns = ...
 -- Do not edit by hand: change tools/forever/mount_nossos.json or the game's tables and run it again.
 
 ns.MountBosses = {
-    [69] = { zone = "Stratholme", bosses = { { 484, "Baron Rivendare", 10440 } } }, -- Rivendare's Deathcharger
+    [69] = { zone = "Stratholme", bosses = { { 484, "Baron Rivendare", 10440 } }, map = 329 }, -- Rivendare's Deathcharger
 }

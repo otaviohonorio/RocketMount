@@ -84,6 +84,7 @@ ns.MountSource = {
     [3038] = 3, -- Black Skeletal Horse
     [3067] = 3, -- Pack Kodo
     [3085] = 6, -- Spectral Bear
+    [3089] = 3, -- Lavender Kodo
     [3111] = 10, -- Cerulean Prideclaw
     [3130] = 10, -- Veteran Adventurer's Loyal Companion
 }

@@ -938,8 +938,15 @@ function ns.OwnBoss(mountID)
     local nomes = {}
     for _, par in ipairs(b.bosses) do
         if type(par) == "table" and type(par[1]) == "number" then
-            local nome = NomeDoJogo(_G.EJ_GetEncounterInfo, par[1])
-                or (type(par[2]) == "string" and par[2] ~= "" and par[2]) or nil
+            -- (01/12) THE FOREVER HAS NO ADVENTURE GUIDE: its `par[1]` is a DungeonEncounter id, not a journal one, so
+            -- the journal is never asked there; the boss's CREATURE (`par[3]`) gives the name in the player's language.
+            local nome
+            if ns.FOREVER then
+                nome = type(par[3]) == "number" and ns.MapPins and ns.MapPins.NpcName and ns.MapPins.NpcName(par[3], nil)
+            else
+                nome = NomeDoJogo(_G.EJ_GetEncounterInfo, par[1])
+            end
+            nome = nome or (type(par[2]) == "string" and par[2] ~= "" and par[2]) or nil
             if nome then nomes[#nomes + 1] = nome end
         end
     end
@@ -957,6 +964,8 @@ function ns.OwnBoss(mountID)
         name = nomes[1], names = nomes,
         instance = instancia,
         zone = (instancia and NomeDoJogo(_G.EJ_GetInstanceInfo, instancia))
+            -- (01/12) the Forever: the instance's map named by the game (GetRealZoneText, the map of DungeonEncounter)
+            or (type(b.map) == "number" and NomeDoJogo(_G.GetRealZoneText, b.map))
             or (type(b.zone) == "string" and b.zone ~= "" and b.zone) or nil,
         raid = b.raid == true, world = b.world == true,
         difficulties = difs,

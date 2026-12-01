@@ -17,15 +17,18 @@ ns.MountPlaces = {
         [7955] = { name = "Milli Featherwhistle", where = { [1426] = { 49.2, 48 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [10618] = { name = "Rivern Frostwind", where = { [1452] = { 49.8, 9.8 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [11701] = { name = "Mor'vek", where = { [1449] = { 71.5, 73.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (the page lists no mount for sale) (NOT seen in the game yet)
-        [12783] = { name = "Lieutenant Karter", where = { [1453] = { 76, 66.2 } }, side = "Alliance" }, -- WT (Champion's Hall building 76.0,66.2), foreverdb.net (the 4 mounts, 100g); the vendor's own spot not found (NOT seen in the game yet)
+        [12783] = { name = "Lieutenant Karter", where = { [1453] = { 74.4, 67.4 } }, side = "Alliance" }, -- Wowhead Forever npc=12783, read 01/12 in the user's browser: 74.4,67.4 (before: WT, the Champion's Hall building 76.0,66.2); foreverdb.net (the 4 mounts, 100g) (NOT seen in the game yet)
         [12796] = { name = "Raider Bork", where = { [1454] = { 37.8, 64.4 } }, side = "Horde" }, -- 1mw.io vendors (37.8,64.4, stock seen 16/11), WT (Hall of Legends 40.6,68.5), foreverdb.net (the 4 mounts, 100g, rank 11) (NOT seen in the game yet)
         [13217] = { name = "Thanthaldis Snowgleam", where = { [1416] = { 39.5, 81.5 } }, side = "Alliance" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [13219] = { name = "Jekyll Flandring", where = { [1416] = { 62.8, 59.5 } }, side = "Horde" }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (NOT seen in the game yet)
         [256400] = { name = "Okamache", where = { [1413] = { 49.6, 28.8 } }, side = "Horde" }, -- WK Okamache + polestar.guide (49.6,28.8), conquestcapped, hardcorehelper (NOT seen in the game yet)
         [256736] = { name = "Huey Sunnydale", where = { [1433] = { 8.5, 72 } }, side = "Alliance" }, -- wowforever.be, teamoverpowered, hardcorehelper (8.5-8.6, 71.8-72.1) (NOT seen in the game yet)
         [265756] = { name = "Genn Fairweather", where = { [2521] = { 53.8, 81.2 } } }, -- Wowhead Forever npc page, read 30/11 in the user's browser (sniffed from the game) (no Regal Galestrider in his list) (NOT seen in the game yet)
+        [269152] = { name = "Tylana Clawhoof", where = { [1442] = { 46, 59.8 } }, side = "Horde" }, -- Wowhead Forever, read 01/12 in the user's browser (sniffed from the game) npc=269152: sells Gray Kodo, Brown Kodo, White Kodo and Lavender Kodo, all at the Gray Kodo's price (NOT seen in the game yet)
     },
     quest = {
+        [1661] = { name = "The Tome of Nobility", where = { [1453] = { 50.4, 47.2 } }, side = "Alliance" }, -- Wowhead Forever, read 01/12 in the user's browser (sniffed from the game) quest=1661 (level 40, Alliance, teaches spell 13819) from Duthorian Rall npc=6171, Stormwind
+        [4490] = { name = "Summon Felsteed", where = { [1413] = { 62.4, 35.4 } } }, -- Wowhead Forever, read 01/12 in the user's browser (sniffed from the game) quest=4490 (level 40, both sides, teaches spell 5784) from Strahad Farsan npc=6251, Ratchet
         [7631] = { name = "Dreadsteed of Xoroth", where = { [1428] = { 12.6, 31.6 } } }, -- CC; wowhead forever quest=7631
         [7647] = { name = "Judgment and Redemption", where = {  }, side = "Alliance" }, -- CC; wowhead forever (starts with Lord Grayson Shadowbreaker, Stormwind; no coordinates)
         [94971] = { name = "A Paladin's Steed", where = { [1420] = { 22.1, 44.7 } }, side = "Horde" }, -- WK; CC (Danitha Morr, Bandarion Keep)
@@ -37,6 +40,7 @@ ns.MountPlaces = {
         [11] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Pinto Horse
         [12] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Black Wolf
         [14] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Large Timber Wolf
+        [17] = { quest = { 4490 } }, -- Summon Felsteed
         [18] = { npc = { 384, 4885, 1460 }, cost = { { npc = { 384, 4885, 1460 }, gold = 200000 } } }, -- Chestnut Mare
         [19] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Dire Wolf
         [20] = { npc = { 3362 }, cost = { { npc = { 3362 }, gold = 200000 } } }, -- Brown Wolf
@@ -51,6 +55,7 @@ ns.MountPlaces = {
         [38] = { npc = { 7952 }, cost = { { npc = { 7952 }, gold = 200000 } } }, -- Violet Raptor
         [39] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Red Mechanostrider
         [40] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Blue Mechanostrider
+        [41] = { quest = { 1661 } }, -- Summon Warhorse
         [55] = { npc = { 10618 }, cost = { { npc = { 10618 }, gold = 11250000 } } }, -- Winterspring Frostsaber
         [57] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Green Mechanostrider
         [58] = { npc = { 7955 }, cost = { { npc = { 7955 }, gold = 200000 } } }, -- Unpainted Mechanostrider
@@ -58,8 +63,8 @@ ns.MountPlaces = {
         [66] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 200000 } } }, -- Blue Skeletal Horse
         [67] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 200000 } } }, -- Brown Skeletal Horse
         [68] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 2000000 } } }, -- Green Skeletal Warhorse
-        [71] = { npc = { 3685 }, cost = { { npc = { 3685 }, gold = 200000 } } }, -- Gray Kodo
-        [72] = { npc = { 3685 }, cost = { { npc = { 3685 }, gold = 200000 } } }, -- Brown Kodo
+        [71] = { npc = { 3685, 269152 }, cost = { { npc = { 3685, 269152 }, gold = 200000 } } }, -- Gray Kodo
+        [72] = { npc = { 3685, 269152 }, cost = { { npc = { 3685, 269152 }, gold = 200000 } } }, -- Brown Kodo
         [75] = { npc = { 12783 }, cost = { { npc = { 12783 }, gold = 1000000 } } }, -- Black War Steed
         [76] = { npc = { 12796 }, cost = { { npc = { 12796 }, gold = 1000000 } } }, -- Black War Kodo
         [77] = { npc = { 12783 }, cost = { { npc = { 12783 }, gold = 1000000 } } }, -- Black Battlestrider
@@ -105,8 +110,9 @@ ns.MountPlaces = {
         [2997] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 200000 } } }, -- Umber Galestrider
         [2998] = { npc = { 265756 }, cost = { { npc = { 265756 }, gold = 2000000 } } }, -- Swift Umber Galestrider
         [3001] = { quest = { 97185 } }, -- Summon Forsaken Charger
-        [3037] = { npc = { 3685 }, cost = { { npc = { 3685 }, gold = 200000 } } }, -- White Kodo
+        [3037] = { npc = { 3685, 269152 }, cost = { { npc = { 3685, 269152 }, gold = 200000 } } }, -- White Kodo
         [3038] = { npc = { 4731 }, cost = { { npc = { 4731 }, gold = 200000 } } }, -- Black Skeletal Horse
         [3067] = { npc = { 256736, 256400 }, cost = { { npc = { 256736, 256400 }, currency = { [3402] = 6000 } } } }, -- Pack Kodo
+        [3089] = { npc = { 269152 }, cost = { { npc = { 269152 }, gold = 200000 } } }, -- Lavender Kodo
     },
 }

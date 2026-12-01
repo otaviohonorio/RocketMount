@@ -68,4 +68,5 @@ ns.MountReputation = {
     [3037] = { factionId = 81, factionName = "Thunder Bluff", levelName = "Exalted", races = { "Tauren" } }, -- White Kodo
     [3038] = { factionId = 68, factionName = "Undercity", levelName = "Exalted", races = { "Scourge" } }, -- Black Skeletal Horse
     [3067] = { factionId = 2586, factionName = "Azeroth Commerce Authority", levelName = "Exalted", side = "A", altSide = "H", altFactionId = 2587, altFactionName = "Durotar Supply and Logistics" }, -- Pack Kodo
+    [3089] = { factionId = 81, factionName = "Thunder Bluff", levelName = "Exalted", races = { "Tauren" } }, -- Lavender Kodo
 }
