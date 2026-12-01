@@ -4,33 +4,33 @@ local ADDON, ns = ...
 -- Do not edit by hand: change tools/forever/mount_nossos.json or the game's tables and run it again.
 
 ns.MountLevel = {
-    [6] = { level = 40, riding = 824, train = 33388 }, -- Brown Horse
+    [6] = { level = 40, riding = 824, train = 33388, basic = true }, -- Brown Horse
     [7] = { level = 40, riding = 825, train = 33388 }, -- Gray Wolf
     [8] = { level = 40, riding = 824, train = 33388 }, -- White Stallion
-    [9] = { level = 40, riding = 824, train = 33388 }, -- Black Stallion
-    [11] = { level = 40, riding = 824, train = 33388 }, -- Pinto Horse
-    [12] = { level = 40, riding = 825, train = 33388 }, -- Black Wolf
+    [9] = { level = 40, riding = 824, train = 33388, basic = true }, -- Black Stallion
+    [11] = { level = 40, riding = 824, train = 33388, basic = true }, -- Pinto Horse
+    [12] = { level = 40, riding = 825, train = 33388, basic = true }, -- Black Wolf
     [13] = { level = 40, riding = 825, train = 33388 }, -- Red Wolf
-    [14] = { level = 40, riding = 825, train = 33388 }, -- Large Timber Wolf
+    [14] = { level = 40, riding = 825, train = 33388, basic = true }, -- Large Timber Wolf
     [15] = { level = 40, riding = 825, train = 33388 }, -- Winter Wolf
-    [18] = { level = 40, riding = 824, train = 33388 }, -- Chestnut Mare
-    [19] = { level = 40, riding = 825, train = 33388 }, -- Dire Wolf
-    [20] = { level = 40, riding = 825, train = 33388 }, -- Brown Wolf
-    [21] = { level = 40, riding = 826, train = 33388 }, -- Gray Ram
+    [18] = { level = 40, riding = 824, train = 33388, basic = true }, -- Chestnut Mare
+    [19] = { level = 40, riding = 825, train = 33388, basic = true }, -- Dire Wolf
+    [20] = { level = 40, riding = 825, train = 33388, basic = true }, -- Brown Wolf
+    [21] = { level = 40, riding = 826, train = 33388, basic = true }, -- Gray Ram
     [22] = { level = 40, riding = 826, train = 33388 }, -- Black Ram
-    [24] = { level = 40, riding = 826, train = 33388 }, -- White Ram
-    [25] = { level = 40, riding = 826, train = 33388 }, -- Brown Ram
-    [26] = { level = 40, riding = 828, train = 33388 }, -- Striped Frostsaber
-    [27] = { level = 40, riding = 10861, train = 33388 }, -- Emerald Raptor
+    [24] = { level = 40, riding = 826, train = 33388, basic = true }, -- White Ram
+    [25] = { level = 40, riding = 826, train = 33388, basic = true }, -- Brown Ram
+    [26] = { level = 40, riding = 828, train = 33388, basic = true }, -- Striped Frostsaber
+    [27] = { level = 40, riding = 10861, train = 33388, basic = true }, -- Emerald Raptor
     [28] = { level = 40, riding = 10906, train = 33388 }, -- Skeletal Horse
-    [31] = { level = 40, riding = 828, train = 33388 }, -- Spotted Frostsaber
+    [31] = { level = 40, riding = 828, train = 33388, basic = true }, -- Spotted Frostsaber
     [32] = { level = 40, riding = 828, train = 33388 }, -- Tiger
-    [34] = { level = 40, riding = 828, train = 33388 }, -- Striped Nightsaber
+    [34] = { level = 40, riding = 828, train = 33388, basic = true }, -- Striped Nightsaber
     [35] = { level = 40, riding = 10861, train = 33388 }, -- Ivory Raptor
-    [36] = { level = 40, riding = 10861, train = 33388 }, -- Turquoise Raptor
-    [38] = { level = 40, riding = 10861, train = 33388 }, -- Violet Raptor
-    [39] = { level = 40, riding = 10907, train = 33388 }, -- Red Mechanostrider
-    [40] = { level = 40, riding = 10907, train = 33388 }, -- Blue Mechanostrider
+    [36] = { level = 40, riding = 10861, train = 33388, basic = true }, -- Turquoise Raptor
+    [38] = { level = 40, riding = 10861, train = 33388, basic = true }, -- Violet Raptor
+    [39] = { level = 40, riding = 10907, train = 33388, basic = true }, -- Red Mechanostrider
+    [40] = { level = 40, riding = 10907, train = 33388, basic = true }, -- Blue Mechanostrider
     [42] = { level = 60, riding = 10907, train = 33391 }, -- White Mechanostrider
     [45] = { level = 60, riding = 828, train = 33391 }, -- Nightsaber
     [46] = { level = 60, riding = 828, train = 33391 }, -- Frostsaber
@@ -41,29 +41,29 @@ ns.MountLevel = {
     [54] = { level = 60, riding = 10861, train = 33391 }, -- Mottled Red Raptor
     [55] = { level = 60, train = 33391 }, -- Winterspring Frostsaber
     [56] = { level = 60, riding = 10861, train = 33391 }, -- Ivory Raptor
-    [57] = { level = 40, riding = 10907, train = 33388 }, -- Green Mechanostrider
-    [58] = { level = 40, riding = 10907, train = 33388 }, -- Unpainted Mechanostrider
+    [57] = { level = 40, riding = 10907, train = 33388, basic = true }, -- Green Mechanostrider
+    [58] = { level = 40, riding = 10907, train = 33388, basic = true }, -- Unpainted Mechanostrider
     [62] = { level = 60, riding = 10907, train = 33391 }, -- Icy Blue Mechanostrider
     [63] = { level = 60, riding = 826, train = 33391 }, -- Frost Ram
     [64] = { level = 60, riding = 826, train = 33391 }, -- Black Ram
-    [65] = { level = 40, riding = 10906, train = 33388 }, -- Red Skeletal Horse
-    [66] = { level = 40, riding = 10906, train = 33388 }, -- Blue Skeletal Horse
-    [67] = { level = 40, riding = 10906, train = 33388 }, -- Brown Skeletal Horse
+    [65] = { level = 40, riding = 10906, train = 33388, basic = true }, -- Red Skeletal Horse
+    [66] = { level = 40, riding = 10906, train = 33388, basic = true }, -- Blue Skeletal Horse
+    [67] = { level = 40, riding = 10906, train = 33388, basic = true }, -- Brown Skeletal Horse
     [68] = { level = 60, riding = 10906, train = 33391 }, -- Green Skeletal Warhorse
     [69] = { level = 60, riding = 33391 }, -- Rivendare's Deathcharger
     [70] = { level = 40, train = 33388 }, -- Riding Kodo
-    [71] = { level = 40, riding = 18995, train = 33388 }, -- Gray Kodo
-    [72] = { level = 40, riding = 18995, train = 33388 }, -- Brown Kodo
+    [71] = { level = 40, riding = 18995, train = 33388, basic = true }, -- Gray Kodo
+    [72] = { level = 40, riding = 18995, train = 33388, basic = true }, -- Brown Kodo
     [73] = { level = 60, riding = 18995, train = 33391 }, -- Green Kodo
     [74] = { level = 60, riding = 18995, train = 33391 }, -- Teal Kodo
-    [75] = { level = 40, riding = 824, train = 33388 }, -- Black War Steed
-    [76] = { level = 40, riding = 18995, train = 33388 }, -- Black War Kodo
+    [75] = { level = 40, riding = 824, train = 33388, rank = 11 }, -- Black War Steed
+    [76] = { level = 40, riding = 18995, train = 33388, rank = 11 }, -- Black War Kodo
     [77] = { level = 40, riding = 10907, train = 33388 }, -- Black Battlestrider
-    [78] = { level = 40, riding = 826, train = 33388 }, -- Black War Ram
-    [79] = { level = 40, riding = 10861, train = 33388 }, -- Black War Raptor
+    [78] = { level = 40, riding = 826, train = 33388, rank = 11 }, -- Black War Ram
+    [79] = { level = 40, riding = 10861, train = 33388, rank = 11 }, -- Black War Raptor
     [80] = { level = 40, riding = 10906, train = 33388 }, -- Red Skeletal Warhorse
-    [81] = { level = 40, riding = 828, train = 33388 }, -- Black War Tiger
-    [82] = { level = 40, riding = 825, train = 33388 }, -- Black War Wolf
+    [81] = { level = 40, riding = 828, train = 33388, rank = 11 }, -- Black War Tiger
+    [82] = { level = 40, riding = 825, train = 33388, rank = 11 }, -- Black War Wolf
     [85] = { level = 60, riding = 828, train = 33391 }, -- Swift Mistsaber
     [87] = { level = 60, riding = 828, train = 33391 }, -- Swift Frostsaber
     [88] = { level = 60, riding = 10907, train = 33391 }, -- Swift Yellow Mechanostrider
@@ -102,18 +102,18 @@ ns.MountLevel = {
     [2952] = { level = 60, riding = 1285849, train = 33391 }, -- Swift Empyrean Galestrider
     [2953] = { level = 60, riding = 1285849, train = 33391 }, -- Swift Regal Galestrider
     [2954] = { level = 60, riding = 1285849, train = 33391 }, -- Swift Stormy Galestrider
-    [2955] = { level = 40, riding = 1285849, train = 33388 }, -- Empyrean Galestrider
-    [2957] = { level = 40, riding = 1285849, train = 33388 }, -- Regal Galestrider
-    [2958] = { level = 40, riding = 1285849, train = 33388 }, -- Stormy Galestrider
-    [2995] = { level = 40, riding = 828, train = 33388 }, -- Striped Dawnsaber
+    [2955] = { level = 40, riding = 1285849, train = 33388, basic = true }, -- Empyrean Galestrider
+    [2957] = { level = 40, riding = 1285849, train = 33388, basic = true }, -- Regal Galestrider
+    [2958] = { level = 40, riding = 1285849, train = 33388, basic = true }, -- Stormy Galestrider
+    [2995] = { level = 40, riding = 828, train = 33388, basic = true }, -- Striped Dawnsaber
     [2996] = { level = 60, riding = 10906, train = 33391 }, -- Ochre Skeletal Warhorse
-    [2997] = { level = 40, riding = 1285849, train = 33388 }, -- Umber Galestrider
+    [2997] = { level = 40, riding = 1285849, train = 33388, basic = true }, -- Umber Galestrider
     [2998] = { level = 60, riding = 1285849, train = 33391 }, -- Swift Umber Galestrider
-    [3037] = { level = 40, riding = 18995, train = 33388 }, -- White Kodo
-    [3038] = { level = 40, riding = 10906, train = 33388 }, -- Black Skeletal Horse
+    [3037] = { level = 40, riding = 18995, train = 33388, basic = true }, -- White Kodo
+    [3038] = { level = 40, riding = 10906, train = 33388, basic = true }, -- Black Skeletal Horse
     [3067] = { level = 60, riding = 33391 }, -- Pack Kodo
     [3085] = { level = 60, riding = 33391 }, -- Spectral Bear
-    [3089] = { level = 40, riding = 18995, train = 33388 }, -- Lavender Kodo
+    [3089] = { level = 40, riding = 18995, train = 33388, basic = true }, -- Lavender Kodo
     [3111] = { level = 60, riding = 33391 }, -- Cerulean Prideclaw
     [3130] = { level = 40, riding = 33388 }, -- Veteran Adventurer's Loyal Companion
     [3167] = { level = 60, riding = 33391 }, -- Verdant Sea Turtle

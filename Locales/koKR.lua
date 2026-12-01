@@ -464,3 +464,9 @@ L["Characters below the maximum level are not offered."] = "최대 레벨 미만
 L["Not collected"] = "미수집"  -- the game's NOT_COLLECTED
 L["%s: %s"] = "%s: %s"
 L["Achievement Earned"] = "업적 획득"
+
+-- (01/12) the Forever's price notes (Window.lua, ns.DetailBlocks)
+L["Your first mount"] = "첫 탈것"
+L["The first one is free: when you learn to ride at level 40, the riding trainer's quest lets you pick one basic mount of your race at this vendor."] = "첫 탈것은 무료입니다: 40레벨에 탈것 타기를 배우면 탈것 조련사의 퀘스트로 이 상인에게서 종족 기본 탈것 하나를 고를 수 있습니다."
+L["Discount"] = "할인"
+L["Price with 10%% off: you are %s with %s."] = "10%% 할인된 가격: 평판 %s (%s)."

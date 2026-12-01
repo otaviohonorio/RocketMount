@@ -1068,6 +1068,52 @@ end
 ---rest reads. One price when every vendor of the player's side charges the same; several when
 ---they charge different things (one takes a currency, another takes another).
 ---@return table[]|nil `{ { { type, id, amount }, ... }, ... }`
+---(01/12) Is this a mount of the player's own race (the Forever's racial vendors, `MountReputation.races`)?
+function ns.OwnRaceMount(mountID)
+    local rep = type(ns.MountReputation) == "table" and ns.MountReputation[mountID]
+    if type(rep) ~= "table" or type(rep.races) ~= "table" or not UnitRace then return false end
+    local minha = select(2, UnitRace("player"))
+    for _, raca in ipairs(rep.races) do if raca == minha then return true end end
+    return false
+end
+
+---(01/12) THE DISCOUNT OF THE OWN RACE (the Forever): Honored with your race's city takes 10% off its mounts
+---(ConquestCapped, Skycoach; the 19/11 hotfix extended it to the Skyborne). Answers the faction's name when it applies.
+function ns.RaceDiscount(mountID)
+    if not ns.FOREVER or not ns.OwnRaceMount(mountID) then return nil end
+    local rep = ns.MountReputation[mountID]
+    if type(rep.factionId) ~= "number" or not (C_Reputation and C_Reputation.GetFactionDataByID) then return nil end
+    local ok, data = pcall(C_Reputation.GetFactionDataByID, rep.factionId)
+    local HONORED = 6   -- the game's standing: 4 Neutral, 5 Friendly, 6 Honored
+    if ok and type(data) == "table" and type(data.reaction) == "number" and data.reaction >= HONORED then
+        return type(data.name) == "string" and data.name or rep.factionName or "?"
+    end
+    return nil
+end
+
+---(01/12) The player's PvP rank (1-14, 0 unranked) as the Forever's PvP tab reads it, or nil when the game does not say.
+local RANK_POINTS_FACTION = 2800   -- PVP_RANK_POINTS_FACTION_ID of PVPRankFrame.lua
+function ns.PvPRank()
+    if not (C_MajorFactions and C_MajorFactions.GetMajorFactionProgressionInfo) then return nil end
+    local ok, info = pcall(C_MajorFactions.GetMajorFactionProgressionInfo, RANK_POINTS_FACTION)
+    local n = ok and type(info) == "table" and info.renownLevel
+    return type(n) == "number" and n or nil
+end
+
+---(01/12) "Requires Rank 11 - Commander" in the game's words: ITEM_REQ_SKILL around PVP_RANK_NUMBER_AND_TITLE, the
+---title by faction and sex as the game's PvP tab builds it (PVP_RANK_<n + 4>_<0 Horde, 1 Alliance>).
+function ns.PvPRankText(rank)
+    if type(ITEM_REQ_SKILL) ~= "string" then return nil end
+    local alianca = UnitFactionGroup and UnitFactionGroup("player") == "Alliance"
+    local chave = "PVP_RANK_" .. (rank + 4) .. "_" .. (alianca and 1 or 0)
+    local titulo = GetText and UnitSex and GetText(chave, UnitSex("player")) or rawget(_G, chave)
+    if type(PVP_RANK_NUMBER_AND_TITLE) == "string" and type(titulo) == "string" then
+        return ITEM_REQ_SKILL:format(PVP_RANK_NUMBER_AND_TITLE:format(rank, titulo))
+    end
+    if type(PVP_RANK_NUMBER) == "string" then return ITEM_REQ_SKILL:format(PVP_RANK_NUMBER:format(rank)) end
+    return nil
+end
+
 function ns.OwnCost(mountID)
     local T = ns.MountPlaces
     local m = type(T) == "table" and type(T.mount) == "table" and T.mount[mountID]
@@ -1083,7 +1129,9 @@ function ns.OwnCost(mountID)
             if meu then
                 local lista = {}
                 if type(p.gold) == "number" and p.gold > 0 then
-                    lista[#lista + 1] = { type = "gold", id = 0, amount = p.gold }
+                    -- (01/12) 10% off for Honored with the own race's city (ns.RaceDiscount)
+                    local ouro = ns.RaceDiscount(mountID) and math.floor(p.gold * 0.9) or p.gold
+                    lista[#lista + 1] = { type = "gold", id = 0, amount = ouro }
                 end
                 for _, tipo in ipairs({ "currency", "item" }) do
                     local ids = {}
@@ -1699,6 +1747,22 @@ function ns.BuildList(onlyID)
                             local nome = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell)
                             if type(nome) == "string" then falta[#falta + 1] = ITEM_REQ_SKILL:format(nome) end
                         end
+                    end
+                    -- (01/12) THE PvP RANK (the Black War ask Rank 11). Read as the game's own PvP tab reads it
+                    -- (Blizzard_UIPanels_Game/Camelot/PVPRankFrame.lua): the renown level of "faction" 2800, the Rank
+                    -- Points. Unanswered, the requirement is still told: the item does ask it.
+                    if type(lv.rank) == "number" then
+                        local atual = ns.PvPRank()
+                        if not atual or atual < lv.rank then
+                            local texto = ns.PvPRankText(lv.rank)
+                            if texto then falta[#falta + 1] = texto end
+                        end
+                    end
+                    -- (01/12) THE FIRST MOUNT IS FREE: a basic mount of the player's own race, with Apprentice Riding
+                    -- still ahead (the trainer's quest gives one; WT, Method, ConquestCapped, MeinMMO).
+                    e.firstFree = nil
+                    if lv.basic and lv.train and Sabe(lv.train) == false and ns.OwnRaceMount(mountID) then
+                        e.firstFree = true
                     end
                     if #falta > 0 then
                         local g = e.tooltipGate

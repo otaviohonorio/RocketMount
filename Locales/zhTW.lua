@@ -464,3 +464,9 @@ L["Characters below the maximum level are not offered."] = "低於滿級的角�
 L["Not collected"] = "未收集"  -- the game's NOT_COLLECTED
 L["%s: %s"] = "%s：%s"
 L["Achievement Earned"] = "獲得成就"
+
+-- (01/12) the Forever's price notes (Window.lua, ns.DetailBlocks)
+L["Your first mount"] = "你的第一隻坐騎"
+L["The first one is free: when you learn to ride at level 40, the riding trainer's quest lets you pick one basic mount of your race at this vendor."] = "第一隻免費：在40級學會騎術時，騎術訓練師的任務讓你在這位商人處挑選一隻本種族的基本坐騎。"
+L["Discount"] = "折扣"
+L["Price with 10%% off: you are %s with %s."] = "價格優惠10%%：聲望達到%s（%s）。"

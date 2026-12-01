@@ -955,6 +955,19 @@ function ns.DetailBlocks(entry)
         end
     end
 
+    -- (01/12) THE FOREVER'S TWO PRICE NOTES: the first basic mount of your race comes with Apprentice Riding, and
+    -- Honored with your race's city takes 10% off (the price above already has it).
+    if entry.firstFree then
+        Add("firstfree", L["Your first mount"],
+            L["The first one is free: when you learn to ride at level 40, the riding trainer's quest lets you pick one basic mount of your race at this vendor."])
+    end
+    local honrado = ns.RaceDiscount and ns.RaceDiscount(entry.mountID)
+    if honrado then
+        -- the standing's name is the game's (FACTION_STANDING_LABEL6, "Honored")
+        local nivel = rawget(_G, "FACTION_STANDING_LABEL6") or "Honored"
+        Add("discount", L["Discount"], string.format(L["Price with 10%% off: you are %s with %s."], nivel, honrado))
+    end
+
     -- WHAT THE ACHIEVEMENT ASKS, and what is left of it. The requirement line above says how far
     -- along it is; this says what to go and do.
     local conquistas = {}

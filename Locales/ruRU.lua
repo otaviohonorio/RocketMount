@@ -464,3 +464,9 @@ L["Characters below the maximum level are not offered."] = "Персонажи �
 L["Not collected"] = "Не полученные"  -- the game's NOT_COLLECTED
 L["%s: %s"] = "%s: %s"
 L["Achievement Earned"] = "Новое достижение"
+
+-- (01/12) the Forever's price notes (Window.lua, ns.DetailBlocks)
+L["Your first mount"] = "Ваше первое средство передвижения"
+L["The first one is free: when you learn to ride at level 40, the riding trainer's quest lets you pick one basic mount of your race at this vendor."] = "Первое бесплатно: когда вы научитесь верховой езде на 40-м уровне, задание учителя верховой езды позволит выбрать у этого торговца базовое средство передвижения вашей расы."
+L["Discount"] = "Скидка"
+L["Price with 10%% off: you are %s with %s."] = "Цена со скидкой 10%%: отношение «%s» с %s."
