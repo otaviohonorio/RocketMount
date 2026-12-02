@@ -5,18 +5,38 @@ local ADDON, ns = ...
 
 ns.MountTips = {
     [17] = { year = 2026, text = "Warlock mount. At level 40, {npc:6251|Strahad Farsan} gives {quest:4490|Summon Felsteed}, and since November 9, 2026 the quest also teaches you to ride: no need to pay the riding trainer." }, -- Summon Felsteed
+    [69] = { year = 2026, text = "Baron Rivendare is the last boss of the undead side of {map:329|Stratholme}. Go in by the Service Entrance, the gate on the east of the city in the Eastern Plaguelands (the marker on the map): it leads to his side." }, -- Rivendare's Deathcharger
     [83] = { year = 2026, text = "Warlock mount of level 60. The last quest of the chain, {quest:7631|Dreadsteed of Xoroth}, also teaches the faster riding of level 60 (since November 25, 2026): no need to pay the riding trainer's 1,000 gold for it." }, -- Summon Dreadsteed
     [84] = { year = 2026, text = "Paladin mount of level 60. The last quest of the chain, {quest:7647|Judgment and Redemption}, also teaches the faster riding of level 60 (since November 25, 2026): no need to pay the riding trainer's 1,000 gold for it." }, -- Summon Charger
+    [2918] = { year = 2026, text = "It is in the game's files, but no way to get it is known yet (December 2026): no vendor, quest or drop lists it." }, -- Green Skeletal Horse
+    [2919] = { year = 2026, text = "It is in the game's files, but no way to get it is known yet (December 2026): no vendor, quest or drop lists it." }, -- Dark Skeletal Horse
+    [2920] = { year = 2026, text = "It is in the game's files, but no way to get it is known yet (December 2026): no vendor, quest or drop lists it." }, -- Purple Skeletal Horse
+    [2953] = { year = 2026, text = "It is in the game's files, but no way to get it is known yet (December 2026). {npc:265756|Genn Fairweather} sells the other Galestriders, not this one." }, -- Swift Regal Galestrider
+    [2957] = { year = 2026, text = "It is in the game's files, but no way to get it is known yet (December 2026). {npc:265756|Genn Fairweather} sells the other Galestriders, not this one." }, -- Regal Galestrider
+    [2978] = { year = 2026, text = "Found in the game's files, with no known way to get it yet (December 2026). The Hyjal Summit raid opens on December 9, 2026: it may come from there, but nothing confirms it." }, -- Swift Hyjal Stag
     [3001] = { year = 2026, text = "Paladin mount of level 60. The last quest of the chain, {quest:97185|Justice and Retribution}, also teaches the faster riding of level 60 (since November 25, 2026): no need to pay the riding trainer's 1,000 gold for it." }, -- Forsaken Charger
     [3085] = { year = 2026, text = "A reward of the Legacy track: it costs 55 Legacy Points. One character earns about 29, so it takes the points of more than one character, and part of the track asks for PvP." }, -- Spectral Bear
+    [3090] = { year = 2026, text = "Found in the game's files, with no known way to get it yet (December 2026)." }, -- Caravan Kodo
+    [3111] = { year = 2026, text = "Comes with any of the WoW Forever packs sold in the shop, from the Skyborne Heroic Pack up. It asks for level 60 and the level 60 riding." }, -- Cerulean Prideclaw
+    [3130] = { year = 2026, text = "Comes with the Skyborne Epic Pack of the shop, or with the bigger WoW Forever packs. It asks for level 40 and the level 40 riding." }, -- Veteran Adventurer's Loyal Companion
 }
 
 if GetLocale() == "ptBR" then
     ns.MountTipsLocal = {
         [17] = "Montaria de bruxo. No nível 40, {npc:6251|Strahad Farsan} dá {quest:4490|Summon Felsteed}, e desde 09/11/2026 a missão também ensina a montar: não é preciso pagar o instrutor de montaria.",
+        [69] = "O Barão Rivendare é o último chefe do lado morto-vivo de {map:329|Stratholme}. Entre pela entrada de serviço, o portão a leste da cidade nas Terras Pestilentas Orientais (o marcador no mapa): ela leva ao lado dele.",
         [83] = "Montaria de bruxo do nível 60. A última missão da série, {quest:7631|Dreadsteed of Xoroth}, também ensina a montaria mais rápida do nível 60 (desde 25/11/2026): não é preciso pagar os 1.000 de ouro do instrutor de montaria.",
         [84] = "Montaria de paladino do nível 60. A última missão da série, {quest:7647|Judgment and Redemption}, também ensina a montaria mais rápida do nível 60 (desde 25/11/2026): não é preciso pagar os 1.000 de ouro do instrutor de montaria.",
+        [2918] = "Está nos arquivos do jogo, mas ainda não se sabe como obter (dezembro de 2026): nenhum vendedor, missão ou saque a traz.",
+        [2919] = "Está nos arquivos do jogo, mas ainda não se sabe como obter (dezembro de 2026): nenhum vendedor, missão ou saque a traz.",
+        [2920] = "Está nos arquivos do jogo, mas ainda não se sabe como obter (dezembro de 2026): nenhum vendedor, missão ou saque a traz.",
+        [2953] = "Está nos arquivos do jogo, mas ainda não se sabe como obter (dezembro de 2026). {npc:265756|Genn Fairweather} vende os outros Galestriders, não este.",
+        [2957] = "Está nos arquivos do jogo, mas ainda não se sabe como obter (dezembro de 2026). {npc:265756|Genn Fairweather} vende os outros Galestriders, não este.",
+        [2978] = "Encontrada nos arquivos do jogo, sem forma conhecida de obter ainda (dezembro de 2026). A raide Hyjal Summit abre em 09/12/2026: pode vir de lá, mas nada confirma.",
         [3001] = "Montaria de paladino do nível 60. A última missão da série, {quest:97185|Justice and Retribution}, também ensina a montaria mais rápida do nível 60 (desde 25/11/2026): não é preciso pagar os 1.000 de ouro do instrutor de montaria.",
         [3085] = "Recompensa da trilha do Legado: custa 55 Pontos de Legado. Um personagem junta cerca de 29, então são precisos os pontos de mais de um personagem, e parte da trilha pede JxJ.",
+        [3090] = "Encontrada nos arquivos do jogo, sem forma conhecida de obter ainda (dezembro de 2026).",
+        [3111] = "Vem com qualquer um dos pacotes do WoW Forever vendidos na loja, a partir do Skyborne Heroic Pack. Pede nível 60 e a montaria do nível 60.",
+        [3130] = "Vem com o Skyborne Epic Pack da loja, ou com os pacotes maiores do WoW Forever. Pede nível 40 e a montaria do nível 40.",
     }
 end
