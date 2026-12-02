@@ -810,7 +810,20 @@ function MapPins.PinsFor(mapID)
     out = MapPins.Merge(out)
 
     local portas = indice.instances
-    if portas and next(portas) and C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap then
+    if portas and next(portas) and ns.FOREVER and ns.ForeverDoors then
+        -- (02/12) the Forever's doors are ours (Window.lua, ns.ForeverDoors): the game answers none
+        for inst, d in pairs(ns.ForeverDoors()) do
+            local montarias = portas[inst]
+            if montarias and d.m == mapID and KindShown("dungeon") then
+                local x, y = d.x / 100, d.y / 100
+                out[#out + 1] = {
+                    kind = "dungeon", name = d.name, rec = { name = d.name }, mounts = montarias,
+                    instance = inst, first = true,
+                    x = x, y = y, mapID = mapID, homeMap = mapID, homeX = x, homeY = y,
+                }
+            end
+        end
+    elseif portas and next(portas) and C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap then
         local ok, lista = pcall(C_EncounterJournal.GetDungeonEntrancesForMap, mapID)
         for _, d in ipairs(ok and type(lista) == "table" and lista or {}) do
             local montarias = type(d) == "table" and portas[d.journalInstanceID]

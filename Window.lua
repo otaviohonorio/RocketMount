@@ -514,8 +514,31 @@ local entrances     -- [journalInstanceID] = { m, x, y, name }, built once, on t
 
 ---Where the door of each instance is, from the game. Zones first: the door on the zone's map
 ---is where the player walks to; a continent only answers for what no zone has.
+---(02/12) THE FOREVER'S DOORS ARE OURS. Its `GetDungeonEntrancesForMap` answers an empty list (read in the game,
+---Eastern Plaguelands, 02/12/2026), so the door of each drop instance is a coordinate of ours with its source
+---(tools/forever/mount_nossos.json, `door` = { uiMap, x, y } 0-100), keyed by the dungeon's map like the boss's
+---instance there (Sources.OwnBoss). The name is the game's: GetRealZoneText of that map.
+---@return table `{ [instance map] = { m, x, y (0-100), name } }`
+function ns.ForeverDoors()
+    local out = {}
+    if not ns.FOREVER then return out end
+    for _, b in pairs(type(ns.MountBosses) == "table" and ns.MountBosses or {}) do
+        local d = type(b) == "table" and b.door
+        if type(b.map) == "number" and type(d) == "table" and type(d[1]) == "number" and type(d[2]) == "number"
+                and type(d[3]) == "number" and not out[b.map] then
+            local ok, nome = pcall(_G.GetRealZoneText or function() end, b.map)
+            if not ok or type(nome) ~= "string" or nome == "" or (issecretvalue and issecretvalue(nome)) then
+                nome = b.zone
+            end
+            out[b.map] = { m = d[1], x = d[2], y = d[3], name = nome }
+        end
+    end
+    return out
+end
+
 local function Entrances()
     if entrances then return entrances end
+    if ns.FOREVER then entrances = ns.ForeverDoors(); return entrances end
     entrances = {}
     if not (C_Map and C_Map.GetMapChildrenInfo and C_EncounterJournal
             and C_EncounterJournal.GetDungeonEntrancesForMap) then return entrances end

@@ -51,7 +51,8 @@ local function Build()
     -- leads to one (MountEvents) and the doors come from the Adventure Guide it does not load: a switch that can never
     -- do anything only confuses, so those sections are left out where their data is empty.
     local RARES = type(ns.MobDrops) == "table" and next(ns.MobDrops) ~= nil
-    local DOORS = C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap and not ns.FOREVER
+    local DOORS = (ns.FOREVER and ns.ForeverDoors and next(ns.ForeverDoors()) ~= nil)
+        or (C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap and not ns.FOREVER)
     if RARES then
     Section(L["Rare alert"], 1)
     Add({ key = "Sightings", kind = "checkbox", name = L["Rare alert"], default = true,

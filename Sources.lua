@@ -951,7 +951,10 @@ function ns.OwnBoss(mountID)
         end
     end
     if #nomes == 0 then return nil end
-    local instancia = type(b.instance) == "number" and b.instance or nil
+    -- (02/12) the Forever has no Adventure Guide: its instance is the dungeon's map (DungeonEncounter), the key of its
+    -- door (ns.ForeverDoors)
+    local instancia = type(b.instance) == "number" and b.instance
+        or (ns.FOREVER and type(b.map) == "number" and b.map) or nil
     local difs
     if type(b.difficulties) == "table" then
         difs = {}
