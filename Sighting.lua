@@ -177,10 +177,13 @@ local TIPO_DE_CRIATURA = { Creature = true, Vehicle = true }
 ---The npc id inside a creature GUID (`Creature-0-server-instance-zone-NPC-spawn`), or nil for
 ---anything that is not a creature. A secret GUID is refused before any string call touches it:
 ---identity can be hidden in some contexts (`C_Secrets.ShouldUnitIdentityBeSecret`).
+---(01/12/2026) Since 12.1.7 the server and spawn parts of a creature GUID are obfuscated ("the GUID string format is
+---otherwise unchanged", warcraft.wiki.gg Patch_12.1.7/API_changes): the fields other than the npc id are matched as
+---anything but a dash, so an obfuscated value with letters cannot hide the npc.
 function Sighting.NpcOfGUID(guid)
     if type(guid) ~= "string" then return nil end
     if issecretvalue and issecretvalue(guid) then return nil end
-    local tipo, id = guid:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")
+    local tipo, id = guid:match("^(%a+)%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)%-")
     if not TIPO_DE_CRIATURA[tipo] then return nil end
     return tonumber(id)
 end
