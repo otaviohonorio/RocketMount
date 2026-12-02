@@ -82,4 +82,5 @@ ns.MountSource = {
     [2808] = 3, -- Ballistic Bronco: table 7, text "Vendor"
     [3036] = 1, -- Sun Festival's Painted Roc: table 12, text "Drop"
     [3066] = 3, -- Corrupted Swarmer: table 1, text "Vendor"
+    [3172] = 7, -- Winterrrgl's Pine-Powered Candy Cane Contraption: table 1, text "World Event"
 }

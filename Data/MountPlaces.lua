@@ -1,5 +1,5 @@
 -- RocketMount | Data/MountPlaces.lua
--- GENERATED on 2026-10-12 -- do not edit by hand.
+-- GENERATED on 2026-12-01 -- do not edit by hand.
 --
 -- Where each mount is got: who sells it, the chest it is in, the quest that rewards it, and
 -- the container it comes from with how often. `where` is { [uiMapID] = { x1, y1, ... } } in
