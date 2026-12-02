@@ -194,3 +194,44 @@ function ns.DonateFooter(window)
     r.report = r   -- the callers knew the report link as the footer's `report`
     return r
 end
+
+--------------------------------------------------------------------------------
+-- "A LIST IN PROGRESS" (the Rocket Mount's note of 02/10/2026, made the family's on 02/12/2026; the user: *"é uma
+-- lista em andamento que pode conter erros e que estamos em evolução e todo feedback é importante (...) nos addons de
+-- toy e pets vai ter tbm"*). The same quiet line at the right of every collection window's footer, the same title;
+-- only the tooltip's body says what to report in THAT addon. It lights up under the pointer, and a click opens the
+-- same menu as "Report a problem": saying "every report helps" with no way to send one would be half a sentence.
+--------------------------------------------------------------------------------
+---@param window table the window
+---@param body string the addon's own line of what to report (already localized)
+---@param x number, y number the note's BOTTOMRIGHT offset from the window's
+function ns.EvolvingNote(window, body, x, y)
+    local nota = CreateFrame("Button", nil, window)
+    nota:SetHeight(14)
+    nota:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", x, y)
+    nota.text = nota:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    nota.text:SetJustifyH("RIGHT")
+    nota.text:SetTextColor(LIGHTGRAY_FONT_COLOR:GetRGB())
+    nota.text:SetPoint("RIGHT")
+    nota.text:SetText(L["A list in progress: it may have mistakes, and every report makes it better."])
+    local w = nota.text.GetStringWidth and tonumber(nota.text:GetStringWidth()) or 0
+    nota:SetWidth(w > 0 and w or 420)
+    nota:SetScript("OnEnter", function(self)
+        self.text:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip_SetTitle(GameTooltip, L["A list in progress"])
+        GameTooltip_AddNormalLine(GameTooltip, body, true)
+        GameTooltip_AddBlankLineToTooltip(GameTooltip)
+        GameTooltip_AddInstructionLine(GameTooltip, L["Click: where to send it"], true)
+        GameTooltip:Show()
+    end)
+    nota:SetScript("OnLeave", function(self)
+        self.text:SetTextColor(LIGHTGRAY_FONT_COLOR:GetRGB())
+        GameTooltip:Hide()
+    end)
+    nota:SetScript("OnClick", function(self)
+        GameTooltip:Hide()
+        if ns.ReportMenu then ns.ReportMenu(self) end
+    end)
+    return nota
+end
