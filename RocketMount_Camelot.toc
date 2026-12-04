@@ -59,6 +59,8 @@ Score.lua
 Collection.lua
 Journey.lua
 Window.lua
+Guide.lua
+Tracker.lua
 Sighting.lua
 Events.lua
 Attempts.lua

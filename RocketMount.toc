@@ -43,6 +43,7 @@ Data\MountGone.lua
 Data\MountSource.lua
 Data\RareTimers.lua
 Data\MountEvents.lua
+Data\Travel.lua
 Core.lua
 Donate.lua
 Style.lua
@@ -61,6 +62,9 @@ Score.lua
 Collection.lua
 Journey.lua
 Window.lua
+Travel.lua
+Guide.lua
+Tracker.lua
 Sighting.lua
 Events.lua
 Attempts.lua

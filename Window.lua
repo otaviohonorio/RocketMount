@@ -412,7 +412,7 @@ local function BuildDetailView(parent, width, scroll)
     -- (18/11) the game's buttons in our bronze (Style.SkinButton): the template keeps its behaviour and FitToText
     d.waypoint = ns.Style.SkinButton(CreateFrame("Button", nil, d, "UIPanelButtonTemplate"))
     d.waypoint:SetSize(160, 22)
-    d.waypoint:SetText(L["Set map pin"])
+    d.waypoint:SetText(L["Track"])
     d.waypoint:Hide()
     -- "Wowhead" (02/10), for every mount: the address in the game's copy box.
     d.wowhead = ns.Style.SkinButton(CreateFrame("Button", nil, d, "UIPanelButtonTemplate"))
@@ -1270,12 +1270,22 @@ local function FillDetail(d, entry)
     local textTotal = total
     if d.buttonsAt then anchor, total = d.buttonsAt, 0 end
 
-    -- The place to go to: the mount's own, or the door of its instance (`ns.MountPlace`).
-    wp = ns.MountPlace(entry)
+    -- (04/12/2026) TRACK, the family's one button (skill wow-guia-colecao; "Set map pin" before): the mount goes to the
+    -- tracker (Tracker.lua), which guides to its nearest place with our arrow, the map pin and the way there. Any mount
+    -- still missing with a place (its own, or the door of its instance) or an achievement to earn.
+    wp = not entry.collected and ns.Guide and entry.mountID
+        and (ns.MountPlace(entry) or (ns.MountAchievement and ns.MountAchievement(entry))) and true or nil
     if wp then
+        local function Label()
+            d.waypoint:SetText(ns.Guide.IsTracked(entry.mountID) and L["Stop tracking"] or L["Track"])
+        end
+        Label()
         d.waypoint:ClearAllPoints()
         d.waypoint:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, d.buttonsAt and 0 or -14)
-        d.waypoint:SetScript("OnClick", function() ns.GoToPlace(wp, entry) end)
+        d.waypoint:SetScript("OnClick", function()
+            ns.Guide.Track(entry.mountID, not ns.Guide.IsTracked(entry.mountID))
+            Label()
+        end)
         d.waypoint:Show()
     end
     -- Wowhead, for every mount: beside "Set map pin" when there is one, else in its place.
@@ -1308,24 +1318,10 @@ local function FillDetail(d, entry)
         local vao = (wp or endereco) and 6 or (d.buttonsAt and 0 or 14)
         d.achOpen:ClearAllPoints()
         d.achOpen:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -vao)
-        d.achTrack:ClearAllPoints()
-        if d.buttonsAt then
-            d.achTrack:SetPoint("TOPLEFT", d.achOpen, "BOTTOMLEFT", 0, -6)
-        else
-            d.achTrack:SetPoint("LEFT", d.achOpen, "RIGHT", 8, 0)
-        end
         d.achOpen:SetScript("OnClick", function() ns.OpenAchievement(conquista) end)
         d.achOpen:Show()
-        local function Rotulo()
-            d.achTrack:SetText(ns.IsTrackingAchievement(conquista) and L["Stop tracking"] or L["Track"])
-        end
-        Rotulo()
-        d.achTrack:SetScript("OnClick", function()
-            ns.ToggleTrackAchievement(conquista)
-            Rotulo()
-        end)
-        d.achTrack:Show()
-        total = total + vao + 22 + (d.buttonsAt and (6 + 22) or 0)
+        -- (04/12/2026) its own "Track" left: the mount's Track (above) puts the achievement in the game's tracker too
+        total = total + vao + 22
     end
 
     -- The view is as tall as what it says, and the scroll box is told: a short card has no bar. In the drawer the
@@ -2768,6 +2764,16 @@ function ns.OpenSettings()
         ns.SetWindowTab("settings")
         window:Raise()
     end
+end
+
+---(04/12/2026) The tracker's "show it in the list": the window open on the List, with the mount on the card.
+function ns.ShowMount(entry)
+    if not entry then return end
+    if not (window and window:IsShown()) then ns.ToggleWindow() end
+    if not window then return end
+    if ns.SetWindowTab and activeTab ~= "list" then ns.SetWindowTab("list") end
+    ns.SelectEntry(entry)
+    window:Raise()
 end
 
 function ns.ToggleWindow()

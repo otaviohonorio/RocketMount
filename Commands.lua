@@ -351,6 +351,11 @@ commands["toast"] = function()
     if not (id and ns.Toast.Show(id, true)) then ns.Print(L["no mount to show the alert with."]) end
 end
 
+-- (04/12/2026) the tracker of the mounts tracked (Tracker.lua): shown or collapsed
+commands["tracker"] = function()
+    if ns.Tracker then ns.Tracker.Toggle() end
+end
+
 commands["help"] = function()
     ns.Print(L["commands:"])
     print("    |cffffff00/rmt|r                  " .. L["opens and closes the list"])
@@ -366,6 +371,7 @@ commands["help"] = function()
     print("    |cffffff00/rmt who|r              " .. L["the characters recorded and how many reputations each one has"])
     print("    |cffffff00/rmt forget <name>|r    " .. L["takes a character that no longer exists out of the records"])
     print("    |cffffff00/rmt minimap|r          " .. L["shows or hides the minimap button"])
+    print("    |cffffff00/rmt tracker|r          " .. L["shows or collapses the tracker"])
     print("    |cffffff00/rmt config|r           " .. L["options"])
     print("    |cffffff00/rmt i18n|r             " .. L["checks the labels taken from the game"])
     print("    |cffffff00/rmt debug|r            " .. L["what the addon managed to read"])

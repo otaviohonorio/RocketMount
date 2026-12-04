@@ -91,6 +91,32 @@ function ns.Print(...)
     print(ns.TITLE .. ":", ...)
 end
 
+-- (04/12/2026) THE GUIDE'S HELPERS, the same as Rocket Achievements' (the tracker and the travel planner are the
+-- family's: Guide.lua, Tracker.lua, Travel.lua): many listeners per event for the modules, a value blocked by
+-- Blizzard read as nil, and a word the game already has in the player's language.
+local moduleListeners, moduleFrame = {}, CreateFrame("Frame")
+function ns.On(event, fn)
+    if not moduleListeners[event] then
+        moduleListeners[event] = {}
+        pcall(moduleFrame.RegisterEvent, moduleFrame, event)
+    end
+    table.insert(moduleListeners[event], fn)
+end
+moduleFrame:SetScript("OnEvent", function(_, event, ...)
+    local list = moduleListeners[event]
+    for i = 1, #list do list[i](...) end
+end)
+
+function ns.Plain(v)
+    if issecretvalue and issecretvalue(v) then return nil end
+    return v
+end
+
+function ns.G(name, en)
+    local v = rawget(_G, name)
+    return type(v) == "string" and v ~= "" and v or en
+end
+
 --------------------------------------------------------------------------------
 -- Events: a dispatch table (O(1)) instead of an if/elseif chain.
 --------------------------------------------------------------------------------
