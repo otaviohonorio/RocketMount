@@ -1470,8 +1470,11 @@ local function BuildRow(row)
     end)
     row.att:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
-    -- THE MAP PIN (02/10): the game's own waypoint diamond. One click marks where the mount is
-    -- (the map is the player's to open: see `ns.GoToPlace`); a row with no known place has no pin.
+    -- THE MAP PIN (02/10): the game's own waypoint diamond; a row with no known place has no pin.
+    -- (04/12/2026) IT IS "TRACK" NOW, the same as the card's button (one meaning for "track" in the whole addon): the
+    -- game's two arts of the diamond say the state -- Waypoint-MapPin-Untracked, Waypoint-MapPin-Tracked (the one Rocket
+    -- Achievements puts on a tracked row) -- and a click tracks the mount or stops tracking it. The bare map pin is the
+    -- tracker's pin button.
     row.pin = CreateFrame("Button", nil, row)
     row.pin:SetSize(PIN_W, PIN_W)
     row.pin:SetPoint("LEFT", row.top, "LEFT", PIN_X, 0)
@@ -1479,17 +1482,21 @@ local function BuildRow(row)
     row.pin:SetHighlightAtlas("Waypoint-MapPin-Highlight")
     row.pin:SetScript("OnClick", function(self)
         local e = self:GetParent().entry
-        local lugar = ns.MountPlace(e)
-        if lugar then ns.GoToPlace(lugar, e) end
+        if not (e and e.mountID and ns.Guide) then return end
+        ns.Guide.Track(e.mountID, not ns.Guide.IsTracked(e.mountID))
+        ns.PinState(self, e)
+        if GameTooltip:IsOwned(self) then self:GetScript("OnEnter")(self) end
     end)
     row.pin:SetScript("OnEnter", function(self)
-        local lugar = ns.MountPlace(self:GetParent().entry)
+        local e = self:GetParent().entry
+        local lugar = ns.MountPlace(e)
         if not lugar then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip_SetTitle(GameTooltip, lugar.door and L["The way in"] or L["Where"])
         GameTooltip_AddNormalLine(GameTooltip, lugar.text, true)
         GameTooltip_AddBlankLineToTooltip(GameTooltip)
-        GameTooltip_AddInstructionLine(GameTooltip, L["Click: mark it on the map"], true)
+        GameTooltip_AddInstructionLine(GameTooltip, (ns.Guide and e and ns.Guide.IsTracked(e.mountID))
+            and L["Click: stop tracking it"] or L["Click: track it"], true)
         GameTooltip:Show()
     end)
     row.pin:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -1504,10 +1511,16 @@ local function BuildRow(row)
     row.ach:SetHighlightAtlas("ui-achievement-shield-nopoints")
     row.ach:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     row.ach:SetScript("OnClick", function(self, button)
-        local id = ns.MountAchievement(self:GetParent().entry)
+        local e = self:GetParent().entry
+        local id = ns.MountAchievement(e)
         if not id then return end
         if button == "RightButton" then
-            ns.ToggleTrackAchievement(id)
+            -- (04/12/2026) the mount's Track (Guide.lua): the tracker, and the achievement in the game's tracker too
+            if ns.Guide and e.mountID then
+                ns.Guide.Track(e.mountID, not ns.Guide.IsTracked(e.mountID))
+            else
+                ns.ToggleTrackAchievement(id)
+            end
             if GameTooltip:IsOwned(self) then self:GetScript("OnEnter")(self) end
         else
             ns.OpenAchievement(id)
@@ -1522,7 +1535,9 @@ local function BuildRow(row)
         if ok and type(nome) == "string" then GameTooltip_AddNormalLine(GameTooltip, nome, true) end
         GameTooltip_AddBlankLineToTooltip(GameTooltip)
         GameTooltip_AddInstructionLine(GameTooltip, L["Click: open the achievement"], true)
-        GameTooltip_AddInstructionLine(GameTooltip, ns.IsTrackingAchievement(id)
+        local e = self:GetParent().entry
+        local tracked = (ns.Guide and e and e.mountID) and ns.Guide.IsTracked(e.mountID) or ns.IsTrackingAchievement(id)
+        GameTooltip_AddInstructionLine(GameTooltip, tracked
             and L["Right-click: stop tracking it"] or L["Right-click: track it"], true)
         GameTooltip:Show()
     end)
@@ -1717,6 +1732,7 @@ local function FillRow(row, data)
     row.bar:SetValue(v or 0)
     local temLugar = ns.MountPlace(e) ~= nil
     row.pin:SetShown(temLugar)
+    ns.PinState(row.pin, e)
     -- One thing in the column: the place when there is one, else the achievement.
     row.ach:SetShown(not temLugar and ns.MountAchievement(e) ~= nil)
     local aberta = expanded ~= nil and e.mountID == expanded
@@ -2764,6 +2780,18 @@ function ns.OpenSettings()
         ns.SetWindowTab("settings")
         window:Raise()
     end
+end
+
+---(04/12/2026) The row's diamond in the game's art of its state: tracked or not (Guide.lua).
+function ns.PinState(pin, e)
+    local on = ns.Guide and e and e.mountID and ns.Guide.IsTracked(e.mountID)
+    pin:SetNormalAtlas(on and "Waypoint-MapPin-Tracked" or "Waypoint-MapPin-Untracked")
+end
+
+---(04/12/2026) The card's Track button and the rows' diamonds follow what the tracker has (a mount untracked from
+---the tracker's own menu shows so on the list at once).
+function ns.RefreshDetail()
+    if window and window:IsShown() then Redraw() end
 end
 
 ---(04/12/2026) The tracker's "show it in the list": the window open on the List, with the mount on the card.

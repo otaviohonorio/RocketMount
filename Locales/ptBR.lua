@@ -256,7 +256,6 @@ L["errors are NOT being captured on this client."] = "os erros NÃO estão sendo
 L["no error captured (capture: %s)."] = "nenhum erro capturado (captura: %s)."
 L["%d error(s) captured, %d occurrence(s):"] = "%d erro(s) capturado(s), %d ocorrência(s):"
 L["name, boss, zone, vendor"] = "nome, chefe, zona, vendedor"
-L["Set map pin"] = "Marcar no mapa"
 L["Pick a mount in the list to see how it is obtained."] =
     "Escolha uma montaria na lista para ver como obtê-la."
 
@@ -487,7 +486,6 @@ L["Click: the characters read, to take out one that no longer exists"] = "Clique
 
 -- The place of a mount, from the list (02/10).
 L["The way in"] = "A entrada"
-L["Click: mark it on the map"] = "Clique: marcar no mapa"
 L["(click the link to open the map)"] = "(clique no link para abrir o mapa)"
 L["%s: %s (this map takes no pin)"] = "%s: %s (este mapa não aceita marcação)"
 
@@ -530,8 +528,6 @@ L["%s on Wowhead.|n|nPress Ctrl+C to copy the link, then paste it in your browse
 
 -- the minimap tooltip, the same in every Rocket addon (13/10)
 L["Click: open the list"] = "Clique: abrir a lista"
-L["Right-click: open the options"] = "Clique direito: abrir as opções"
-
 -- the attempts at a mount that drops by chance (13/10)
 L["Attempts"] = "Tentativas"
 L["Got on attempt %d"] = "Obtida na %dª tentativa"
@@ -705,3 +701,13 @@ L["Right click: more options"] = "Clique direito: mais opções"
 L["Shift + click: stop tracking"] = "Shift + clique: parar de rastrear"
 L["Show in the list"] = "Mostrar na lista"
 L["shows or collapses the tracker"] = "mostra ou recolhe o rastreador"
+
+-- (04/12/2026) the tracker and the way there (Guide.lua, Tracker.lua, Travel.lua): the same words as Rocket Achievements
+L["Click: track it"] = "Clique: rastrear"
+L["Collapse the tracker"] = "Recolher o rastreador"
+L["Open the window"] = "Abrir a janela"
+L["Right-click: the tracker and more options"] = "Clique direito: o rastreador e mais opções"
+L["Show the tracker"] = "Mostrar o rastreador"
+L["Click: stop tracking it"] = "Clique: parar de rastrear"
+L["Track this zone's mounts"] = "Rastrear as montarias desta zona"
+L["No mount still missing has a place on the map of this zone."] = "Nenhuma montaria que falta tem lugar no mapa desta zona."

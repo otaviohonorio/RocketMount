@@ -79,7 +79,7 @@ function ns.CreateMinimapButton()
 
     button:SetScript("OnClick", function(_, mouseButton)
         if mouseButton == "RightButton" then
-            if ns.OpenSettings then ns.OpenSettings() end
+            ns.MinimapMenu(button)
         else
             ns.ToggleWindow()
         end
@@ -107,7 +107,7 @@ function ns.CreateMinimapButton()
         end
         GameTooltip_AddBlankLineToTooltip(GameTooltip)
         GameTooltip_AddInstructionLine(GameTooltip, L["Click: open the list"])
-        GameTooltip_AddInstructionLine(GameTooltip, L["Right-click: open the options"])
+        GameTooltip_AddInstructionLine(GameTooltip, L["Right-click: the tracker and more options"])
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -115,6 +115,40 @@ function ns.CreateMinimapButton()
     ns.Style.MinimapFollow(UpdatePosition)
     UpdatePosition()
     return button
+end
+
+---(04/12/2026) THE MENU of the right click, as Rocket Achievements' (the family's tracker): the list, the tracker shown
+---or collapsed, the mounts of this zone tracked, the options, untrack all.
+function ns.MinimapMenu(owner)
+    if not (MenuUtil and MenuUtil.CreateContextMenu) then
+        if ns.OpenSettings then ns.OpenSettings() end
+        return
+    end
+    MenuUtil.CreateContextMenu(owner, function(_, root)
+        root:CreateTitle(ns.TITLE)
+        root:CreateButton(L["Open the window"], function() ns.ToggleWindow() end)
+        if ns.Tracker then
+            local p = ns.Tracker.Panel()
+            local open = p and p:IsShown() and not ns.Tracker.IsCollapsed()
+            root:CreateButton(open and L["Collapse the tracker"] or L["Show the tracker"], function() ns.Tracker.Toggle() end)
+        end
+        if ns.Guide then
+            root:CreateButton(L["Track this zone's mounts"], function()
+                local ok, list = pcall(ns.GetRanked)
+                local n = ok and ns.Guide.TrackZone(list) or 0
+                if n == 0 then ns.Print(L["No mount still missing has a place on the map of this zone."]) end
+                if ns.RefreshDetail then ns.RefreshDetail() end
+            end)
+        end
+        root:CreateButton(SETTINGS or "Settings", function() if ns.OpenSettings then ns.OpenSettings() end end)
+        if ns.Guide and #ns.Guide.Tracked() > 0 then
+            root:CreateDivider()
+            root:CreateButton(ns.G("QUEST_LOG_UNTRACK_ALL", "Untrack All"), function()
+                ns.Guide.UntrackAll()
+                if ns.RefreshDetail then ns.RefreshDetail() end
+            end)
+        end
+    end)
 end
 
 function ns.SetMinimapHidden(hide)

@@ -388,6 +388,11 @@ end
 
 function Tracker.Refresh()
     if not ns.db then return end
+    -- the card's button and the rows' diamonds say the same as the tracker (a mount untracked from here)
+    if ns.RefreshDetail and Tracker.lastCount ~= #ns.Guide.Tracked() then
+        Tracker.lastCount = #ns.Guide.Tracked()
+        ns.RefreshDetail()
+    end
     local list = ns.Guide.Tracked()
     local s = ns.Guide.CurrentStep()
     if ns.db.tracker == false or (#list == 0 and not s) or Tracker.hidden then
